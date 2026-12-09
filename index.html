@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SkripsiFlow AI — Multi-AI Thesis Revision Workspace</title>
+  <title>SkripsiFlow AI — Workspace Revisi Skripsi Multi-AI Per-Bab</title>
   
-  <!-- Google Fonts: Inter & Merriweather -->
+  <!-- Google Fonts: Plus Jakarta Sans & Merriweather -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -17,7 +17,7 @@
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Inter', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
             serif: ['Merriweather', 'Georgia', 'serif'],
           },
           colors: {
@@ -45,29 +45,18 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
 
   <style>
-    /* Custom subtle scrollbars */
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #f1f5f9;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #cbd5e1;
-      border-radius: 9999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #94a3b8;
-    }
-    .pulse-ring {
-      animation: pulseRing 1.5s cubic-bezier(0.24, 0, 0.38, 1) infinite;
-    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    .pulse-ring { animation: pulseRing 1.5s cubic-bezier(0.24, 0, 0.38, 1) infinite; }
     @keyframes pulseRing {
       0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
       70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
       100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
     }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
@@ -83,39 +72,37 @@
         <button id="toggle-sidebar-btn" onclick="toggleSidebar()" title="Buka/Tutup Panel Kiri" class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
           <i data-lucide="panel-left" class="w-5 h-5"></i>
         </button>
-        <div class="flex items-center gap-2">
+        <div class="flex items-center gap-2.5">
           <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-sm">
             <i data-lucide="graduation-cap" class="w-5 h-5"></i>
           </div>
           <div>
             <div class="flex items-center gap-2">
-              <h1 class="font-bold text-slate-900 text-base sm:text-lg leading-tight">SkripsiFlow AI</h1>
-              <span class="hidden md:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">
-                GitHub Pages Ready
+              <h1 class="font-extrabold text-slate-900 text-base sm:text-lg leading-tight tracking-tight">SkripsiFlow AI</h1>
+              <span class="hidden md:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200">
+                Per-Bab & Multi-Foto
               </span>
             </div>
-            <p class="text-[11px] text-slate-500 hidden sm:block">Workspace Revisi Skripsi Multi-AI & Referensi Nyata</p>
+            <p class="text-[11px] text-slate-500 hidden sm:block">Workspace Revisi Skripsi Multi-AI • IndexedDB & Referensi Nyata</p>
           </div>
         </div>
       </div>
 
       <!-- Center: Active AI Pipeline Badges -->
-      <div id="ai-status-badges" class="hidden xl:flex items-center gap-1.5 bg-slate-100 p-1.5 rounded-xl border border-slate-200 text-xs">
-        <!-- Populated dynamically via JS -->
-      </div>
+      <div id="ai-status-badges" class="hidden xl:flex items-center gap-1.5 bg-slate-100 p-1.5 rounded-xl border border-slate-200 text-xs"></div>
 
       <!-- Right: Sync & API Settings Actions -->
       <div class="flex items-center gap-1.5 sm:gap-2">
-        <button onclick="exportWorkspaceJSON()" title="Download Backup JSON (Untuk pindah HP ↔ Laptop)" class="flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl text-xs font-medium bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 shadow-sm transition">
+        <button onclick="exportWorkspaceJSON()" title="Download Backup JSON (Untuk pindah HP ↔ Laptop)" class="flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl text-xs font-semibold bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 shadow-2xs transition">
           <i data-lucide="download" class="w-4 h-4 text-indigo-600"></i>
           <span class="hidden md:inline">Export (.json)</span>
         </button>
-        <label title="Muat Backup JSON dari perangkat lain" class="flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl text-xs font-medium bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 shadow-sm transition cursor-pointer">
+        <label title="Muat Backup JSON dari perangkat lain" class="flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl text-xs font-semibold bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 shadow-2xs transition cursor-pointer">
           <i data-lucide="upload" class="w-4 h-4 text-emerald-600"></i>
           <span class="hidden md:inline">Import</span>
           <input type="file" id="import-json-input" accept=".json" class="hidden" onchange="importWorkspaceJSON(event)" />
         </label>
-        <button onclick="openSettingsModal()" class="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition">
+        <button onclick="openSettingsModal()" class="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition">
           <i data-lucide="key-round" class="w-4 h-4"></i>
           <span>API Keys</span>
           <span id="api-key-indicator" class="w-2 h-2 rounded-full bg-amber-300"></span>
@@ -124,41 +111,69 @@
     </div>
   </header>
 
+  <!-- CHAPTER NAVIGATION TABS BAR (Bab 1 - Bab 5) -->
+  <nav class="bg-white border-b border-slate-200 px-3 sm:px-6 py-2.5 shadow-2xs">
+    <div class="max-w-[1600px] mx-auto flex flex-col md:flex-row md:items-center justify-between gap-2.5">
+      <div id="chapter-tabs-container" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 md:pb-0">
+        <!-- Rendered dynamically by JS -->
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <span class="text-[11px] text-slate-500 hidden sm:inline">Status Bab Aktif:</span>
+        <select id="active-chapter-status-select" onchange="changeActiveChapterStatus(this.value)" class="px-2.5 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          <option value="Belum Mulai">⚪ Belum Mulai</option>
+          <option value="Dalam Revisi">🟡 Dalam Revisi</option>
+          <option value="Selesai ✓">🟢 Selesai ✓</option>
+        </select>
+      </div>
+    </div>
+  </nav>
+
   <!-- Main Workspace Layout -->
   <div class="flex-1 max-w-[1600px] w-full mx-auto flex flex-col lg:flex-row relative">
 
-    <!-- LEFT SIDEBAR: Guidelines, Revision Checklist, Version History -->
-    <aside id="left-sidebar" class="w-full lg:w-[360px] xl:w-[390px] shrink-0 bg-white border-b lg:border-b-0 lg:border-r border-slate-200 p-4 space-y-5 lg:h-[calc(100vh-65px)] lg:sticky lg:top-[65px] overflow-y-auto transition-all">
+    <!-- LEFT SIDEBAR: Guidelines, Revision Checklist, Chapter Version History -->
+    <aside id="left-sidebar" class="w-full lg:w-[360px] xl:w-[395px] shrink-0 bg-white border-b lg:border-b-0 lg:border-r border-slate-200 p-4 space-y-5 lg:h-[calc(100vh-118px)] lg:sticky lg:top-[118px] overflow-y-auto transition-all">
 
-      <!-- Card 1: Pedoman Skripsi (Pakem Utama) -->
-      <section class="bg-slate-50 rounded-2xl border border-slate-200 p-4 shadow-sm">
-        <div class="flex items-center justify-between mb-2.5">
+      <!-- Card 1: Master Pedoman Skripsi -->
+      <section class="bg-slate-50 rounded-2xl border border-slate-200 p-4 shadow-2xs space-y-3">
+        <div class="flex items-center justify-between">
           <div class="flex items-center gap-2">
             <div class="p-1.5 rounded-lg bg-indigo-100 text-indigo-700">
               <i data-lucide="book-open-check" class="w-4 h-4"></i>
             </div>
-            <h2 class="font-semibold text-sm text-slate-900">Pedoman Skripsi (Pakem)</h2>
+            <h2 class="font-bold text-sm text-slate-900">Pedoman Skripsi (Pakem)</h2>
           </div>
-          <span id="pedoman-badge" class="px-2 py-0.5 rounded-full text-[11px] font-medium bg-amber-100 text-amber-800">
+          <span id="pedoman-badge" class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-800">
             Default Umum
           </span>
         </div>
-        <p class="text-xs text-slate-500 mb-3 leading-relaxed">
-          Unggah PDF/DOCX panduan kampus sekali saja. Semua AI wajib patuh pada aturan sitasi & gaya selingkung ini.
+
+        <p class="text-xs text-slate-500 leading-relaxed">
+          Unggah PDF/DOCX panduan kampus sekali saja (tersimpan permanen di IndexedDB). Berlaku untuk semua Bab 1–5.
         </p>
 
-        <div id="pedoman-file-info" class="hidden mb-3 p-2.5 bg-white rounded-xl border border-indigo-200 flex items-center justify-between gap-2">
+        <!-- Quick Citation Mode Selector -->
+        <div>
+          <label class="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1">Mode Format Kutipan</label>
+          <select id="citation-mode-select" onchange="changeCitationMode(this.value)" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <option value="Sesuai File Pedoman">📌 Sesuai File Pedoman Kampus</option>
+            <option value="Footnote / Catatan Kaki">📑 Footnote / Catatan Kaki ([FN-1])</option>
+            <option value="Bodynote / APA">📝 Bodynote / APA 7th ((Penulis, Tahun))</option>
+          </select>
+        </div>
+
+        <div id="pedoman-file-info" class="p-2.5 bg-white rounded-xl border border-indigo-200 flex items-center justify-between gap-2">
           <div class="min-w-0">
-            <p id="pedoman-filename" class="text-xs font-semibold text-slate-800 truncate">Pedoman_Skripsi.pdf</p>
+            <p id="pedoman-filename" class="text-xs font-semibold text-slate-800 truncate">Pakem_Default_Akademik.txt</p>
             <p id="pedoman-charcount" class="text-[11px] text-slate-500">0 karakter tersimpan</p>
           </div>
-          <button onclick="openPedomanModal()" class="shrink-0 px-2.5 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-medium transition">
+          <button onclick="openPedomanModal()" class="shrink-0 px-2.5 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-semibold transition">
             Lihat / Edit
           </button>
         </div>
 
         <div class="flex gap-2">
-          <label class="flex-1 flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-white hover:bg-indigo-50 text-indigo-700 border border-indigo-200 text-xs font-semibold cursor-pointer transition shadow-sm">
+          <label class="flex-1 flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-white hover:bg-indigo-50 text-indigo-700 border border-indigo-200 text-xs font-bold cursor-pointer transition shadow-2xs">
             <i data-lucide="file-up" class="w-4 h-4"></i>
             <span>Upload PDF / DOCX</span>
             <input type="file" id="pedoman-upload" accept=".pdf,.docx,.txt" class="hidden" onchange="handlePedomanUpload(event)" />
@@ -169,56 +184,49 @@
         </div>
       </section>
 
-      <!-- Card 2: Tracker Poin Revisi -->
-      <section class="bg-slate-50 rounded-2xl border border-slate-200 p-4 shadow-sm">
+      <!-- Card 2: Tracker Poin Revisi (Per-Bab) -->
+      <section class="bg-slate-50 rounded-2xl border border-slate-200 p-4 shadow-2xs">
         <div class="flex items-center justify-between mb-2">
           <div class="flex items-center gap-2">
             <div class="p-1.5 rounded-lg bg-emerald-100 text-emerald-700">
               <i data-lucide="list-checks" class="w-4 h-4"></i>
             </div>
-            <h2 class="font-semibold text-sm text-slate-900">Tracker Poin Revisi</h2>
+            <h2 id="sidebar-checklist-title" class="font-bold text-sm text-slate-900">Checklist Revisi Bab 1</h2>
           </div>
-          <span id="checklist-progress-text" class="text-xs font-semibold text-emerald-700">0/0 Selesai</span>
+          <span id="checklist-progress-text" class="text-xs font-bold text-emerald-700">0/0 Selesai</span>
         </div>
 
-        <!-- Progress Bar -->
         <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden mb-3">
           <div id="checklist-progress-bar" class="h-full bg-emerald-500 transition-all duration-300" style="width: 0%"></div>
         </div>
 
-        <!-- Add Manual Checklist Item -->
         <div class="flex gap-1.5 mb-3">
-          <input type="text" id="new-checklist-input" placeholder="Tambah poin revisi manual..." onkeypress="if(event.key==='Enter') addChecklistItem()" class="flex-1 px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <input type="text" id="new-checklist-input" placeholder="Tambah poin revisi bab ini..." onkeypress="if(event.key==='Enter') addChecklistItem()" class="flex-1 px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500" />
           <button onclick="addChecklistItem()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-medium transition">
             <i data-lucide="plus" class="w-4 h-4"></i>
           </button>
         </div>
 
-        <!-- Checklist Items Container -->
-        <div id="checklist-container" class="space-y-2 max-h-60 overflow-y-auto pr-1">
-          <!-- Rendered by JS -->
-        </div>
+        <div id="checklist-container" class="space-y-2 max-h-56 overflow-y-auto pr-1"></div>
         <div class="mt-2 flex justify-end">
           <button onclick="clearCompletedChecklist()" class="text-[11px] text-slate-400 hover:text-rose-600 transition">Hapus yang sudah dicentang</button>
         </div>
       </section>
 
-      <!-- Card 3: Riwayat Versi Draf -->
-      <section class="bg-slate-50 rounded-2xl border border-slate-200 p-4 shadow-sm">
+      <!-- Card 3: Riwayat Versi Draf (Per-Bab) -->
+      <section class="bg-slate-50 rounded-2xl border border-slate-200 p-4 shadow-2xs">
         <div class="flex items-center justify-between mb-2.5">
           <div class="flex items-center gap-2">
             <div class="p-1.5 rounded-lg bg-amber-100 text-amber-700">
               <i data-lucide="history" class="w-4 h-4"></i>
             </div>
-            <h2 class="font-semibold text-sm text-slate-900">Riwayat Versi Draf</h2>
+            <h2 id="sidebar-versions-title" class="font-bold text-sm text-slate-900">Riwayat Versi Bab 1</h2>
           </div>
-          <button onclick="saveCurrentDraftVersion('Simpan Manual')" class="text-xs font-semibold text-indigo-600 hover:text-indigo-800 flex items-center gap-1">
+          <button onclick="saveCurrentDraftVersion('Simpan Manual')" class="text-xs font-bold text-indigo-600 hover:text-indigo-800 flex items-center gap-1">
             <i data-lucide="save" class="w-3.5 h-3.5"></i> Simpan Versi
           </button>
         </div>
-        <div id="versions-container" class="space-y-2 max-h-52 overflow-y-auto pr-1">
-          <!-- Rendered by JS -->
-        </div>
+        <div id="versions-container" class="space-y-2 max-h-52 overflow-y-auto pr-1"></div>
       </section>
 
     </aside>
@@ -226,119 +234,170 @@
     <!-- RIGHT MAIN WORKSPACE -->
     <main class="flex-1 p-4 sm:p-6 lg:p-8 space-y-6 min-w-0">
 
-      <!-- Quick Onboarding Banner (Dismissible if API key set) -->
+      <!-- Quick Onboarding Banner (Hidden once Gemini API key set) -->
       <div id="setup-banner" class="bg-gradient-to-r from-indigo-600 to-indigo-800 text-white rounded-2xl p-4 sm:p-5 shadow-md flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div class="space-y-1">
-          <div class="flex items-center gap-2">
-            <span class="px-2 py-0.5 rounded-md bg-white/20 text-xs font-semibold">Mulai Cepat (Gratis Rp0)</span>
-          </div>
+          <span class="px-2 py-0.5 rounded-md bg-white/20 text-xs font-semibold">Mulai Cepat (Gratis Rp0)</span>
           <h2 class="font-bold text-base sm:text-lg">Hubungkan API Key Gratis Kamu</h2>
           <p class="text-xs sm:text-sm text-indigo-100 max-w-2xl">
-            Cukup masukkan <strong>1 API Key gratis Google AI Studio (Gemini)</strong> untuk menjalankan seluruh alur (baca foto coretan, dengar voice note, cari jurnal, nulis narasi, dan audit). Opsional: tambahkan Groq & OpenRouter (:free) untuk variasi gaya penulisan 3 AI berbeda.
+            Masukkan <strong>Google AI Studio (Gemini)</strong> untuk membaca banyak foto coretan sekaligus dan mendengar voice note. Tambahkan <strong>Groq</strong> & <strong>OpenRouter (:free)</strong> untuk variasi penulisan & audit 3 AI berbeda.
           </p>
         </div>
-        <button onclick="openSettingsModal()" class="shrink-0 px-4 py-2.5 rounded-xl bg-white text-indigo-700 hover:bg-indigo-50 font-semibold text-xs sm:text-sm shadow transition flex items-center gap-2">
+        <button onclick="openSettingsModal()" class="shrink-0 px-4 py-2.5 rounded-xl bg-white text-indigo-700 hover:bg-indigo-50 font-bold text-xs sm:text-sm shadow transition flex items-center gap-2">
           <i data-lucide="settings" class="w-4 h-4"></i>
-          <span>Atur API Keys Sekarang</span>
+          <span>Atur API Keys</span>
         </button>
       </div>
 
-      <!-- STEP 1: DRAF SKRIPSI & INPUT REVISI MULTIMODAL -->
-      <section class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-        <div class="px-5 py-4 bg-slate-50/70 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
+      <!-- BENANG MERAH ANTAR-BAB CARD (Consistency Context) -->
+      <section class="bg-white rounded-2xl border border-indigo-200/80 shadow-2xs overflow-hidden">
+        <div class="px-5 py-3.5 bg-indigo-50/60 flex flex-wrap items-center justify-between gap-3">
+          <button onclick="toggleBenangMerahBody()" class="flex items-center gap-2.5 text-left">
+            <div class="p-1.5 rounded-lg bg-indigo-600 text-white">
+              <i data-lucide="git-commit-horizontal" class="w-4 h-4"></i>
+            </div>
+            <div>
+              <div class="flex items-center gap-2">
+                <h2 id="benang-merah-header-title" class="font-bold text-sm text-indigo-950">Ringkasan Benang Merah — Bab 1 (Pendahuluan)</h2>
+                <span id="benang-merah-lock-badge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-200 text-slate-700">Belum Dikunci</span>
+              </div>
+              <p class="text-[11px] text-indigo-700/80">Menjaga variabel, rumusan masalah, teori, dan metode tetap nyambung dari Bab 1 sampai Bab 5.</p>
+            </div>
+          </button>
+
+          <div class="flex items-center gap-2">
+            <button id="btn-lock-benang-merah" onclick="lockBenangMerahAndNext()" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-2xs transition flex items-center gap-1.5">
+              <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+              <span id="btn-lock-benang-merah-text">Kunci Benang Merah & Lanjut Bab 2</span>
+            </button>
+            <button onclick="toggleBenangMerahBody()" class="p-2 rounded-xl hover:bg-indigo-100 text-indigo-700">
+              <i id="benang-merah-chevron" data-lucide="chevron-down" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+
+        <div id="benang-merah-body" class="hidden p-5 border-t border-indigo-100 space-y-4 bg-white">
+          <!-- Locked summaries from previous chapters -->
+          <div id="previous-chapters-context-box" class="hidden p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-600 flex items-center gap-1.5">
+              <i data-lucide="link" class="w-3.5 h-3.5 text-indigo-600"></i>
+              Konteks Terkunci dari Bab Sebelumnya (Otomatis Dibaca AI saat Revisi Bab Ini):
+            </h3>
+            <div id="previous-chapters-context-list" class="space-y-2 text-xs text-slate-700"></div>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <label for="benang-merah-textarea" class="text-xs font-bold text-slate-700">
+                Poin Kunci Bab Ini (Variabel, Rumusan Masalah, Teori Utama, atau Metode):
+              </label>
+              <button onclick="saveBenangMerahManual()" class="text-xs font-semibold text-indigo-600 hover:underline">Simpan Ringkasan Manual</button>
+            </div>
+            <textarea id="benang-merah-textarea" rows="3" placeholder="Klik 'Kunci Benang Merah & Lanjut Bab Berikutnya' agar AI otomatis merangkum poin kunci bab ini, atau tulis ringkasannya secara manual di sini..." class="w-full p-3 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white text-xs leading-relaxed text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 1: DRAF BAB AKTIF & INPUT REVISI MULTIMODAL (MULTI-FOTO + VN + TEKS) -->
+      <section class="bg-white rounded-2xl border border-slate-200 shadow-2xs overflow-hidden">
+        <div class="px-5 py-4 bg-slate-50/80 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
           <div class="flex items-center gap-2.5">
             <span class="w-7 h-7 rounded-lg bg-indigo-600 text-white font-bold text-xs flex items-center justify-center">1</span>
             <div>
-              <h2 class="font-bold text-slate-900 text-base">Draf Skripsi & Input Revisi Dosen</h2>
-              <p class="text-xs text-slate-500">Tempel bab yang direvisi, lalu masukkan catatan teks, foto coretan, atau voice note bimbingan.</p>
+              <h2 id="step1-chapter-heading" class="font-bold text-slate-900 text-base">Draf Bab 1 (Pendahuluan) & Input Revisi</h2>
+              <p class="text-xs text-slate-500">Unggah naskah bab ini, lalu masukkan catatan teks, banyak foto coretan sekaligus, atau voice note.</p>
             </div>
           </div>
           <div class="flex items-center gap-2">
-            <label class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 text-xs font-medium cursor-pointer shadow-sm transition">
+            <label class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 text-xs font-semibold cursor-pointer shadow-2xs transition">
               <i data-lucide="file-text" class="w-4 h-4 text-indigo-600"></i>
-              <span>Import Draf (.docx/.txt)</span>
+              <span>Import Bab (.docx/.txt)</span>
               <input type="file" id="draft-upload" accept=".docx,.txt" class="hidden" onchange="handleDraftUpload(event)" />
             </label>
-            <button onclick="loadSampleData()" title="Isi contoh draf & revisi untuk uji coba cepat" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-medium transition">
+            <button onclick="loadSampleData()" title="Isi contoh draf Bab 1 & catatan dosen untuk tes" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">
               Isi Contoh
             </button>
           </div>
         </div>
 
         <div class="p-5 grid grid-cols-1 xl:grid-cols-12 gap-5">
-          <!-- Left 7 cols: Current Thesis Draft -->
+          <!-- Left 7 cols: Current Chapter Draft -->
           <div class="xl:col-span-7 flex flex-col">
             <div class="flex items-center justify-between mb-2">
-              <label for="draft-textarea" class="text-xs font-semibold text-slate-700 uppercase tracking-wider flex items-center gap-1.5">
+              <label for="draft-textarea" id="draft-textarea-label" class="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center gap-1.5">
                 <i data-lucide="align-left" class="w-3.5 h-3.5 text-indigo-600"></i>
-                Teks Draf Skripsi Saat Ini
+                Teks Draf Bab 1 Saat Ini
               </label>
-              <span id="draft-word-count" class="text-xs text-slate-500 font-medium">0 kata</span>
+              <span id="draft-word-count" class="text-xs text-slate-500 font-semibold">0 kata</span>
             </div>
-            <textarea id="draft-textarea" rows="12" placeholder="Tempel (paste) paragraf atau sub-bab skripsi kamu di sini, atau klik 'Import Draf (.docx/.txt)' di atas..." class="w-full flex-1 p-4 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white text-sm leading-relaxed text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition resize-y"></textarea>
+            <textarea id="draft-textarea" rows="14" placeholder="Tempel (paste) teks draf Bab ini di sini, atau klik 'Import Bab (.docx/.txt)' di atas..." class="w-full flex-1 p-4 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white text-sm leading-relaxed text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition resize-y"></textarea>
           </div>
 
           <!-- Right 5 cols: Multimodal Revision Inputs -->
           <div class="xl:col-span-5 flex flex-col justify-between space-y-4">
             <!-- Text Revision Notes -->
             <div>
-              <label for="revision-notes-textarea" class="text-xs font-semibold text-slate-700 uppercase tracking-wider flex items-center gap-1.5 mb-2">
+              <label for="revision-notes-textarea" class="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center gap-1.5 mb-2">
                 <i data-lucide="message-square-warning" class="w-3.5 h-3.5 text-amber-600"></i>
-                Catatan Revisi Dosen (Teks)
+                Catatan / Perintah Revisi (Teks)
               </label>
-              <textarea id="revision-notes-textarea" rows="4" placeholder="Contoh: 'Tambahkan jurnal SINTA 5 tahun terakhir untuk memperkuat fenomena gap di paragraf 2, perbaiki alur argumennya agar tidak melompat...'" class="w-full p-3.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition"></textarea>
+              <textarea id="revision-notes-textarea" rows="3" placeholder="Contoh: 'Perbaiki latar belakang piramida terbalik, gabungkan rumusan masalah, dan tambahkan 3 jurnal terbaru...'" class="w-full p-3.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition"></textarea>
             </div>
 
-            <!-- Photo Coretan Upload -->
-            <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70">
-              <div class="flex items-center justify-between mb-2">
-                <span class="text-xs font-semibold text-slate-700 flex items-center gap-1.5">
-                  <i data-lucide="camera" class="w-4 h-4 text-indigo-600"></i>
-                  Foto Coretan Kertas / Halaman Buku
+            <!-- MULTI-FOTO UPLOAD & DRAG-DROP ZONE -->
+            <div id="multi-photo-dropzone" class="p-3.5 rounded-xl border-2 border-dashed border-slate-300 hover:border-indigo-400 bg-slate-50/70 transition">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <span class="text-xs font-bold text-slate-700 flex items-center gap-1.5">
+                  <i data-lucide="images" class="w-4 h-4 text-indigo-600"></i>
+                  Multi-Foto Coretan / Halaman (<span id="photo-count-badge">0</span>)
                 </span>
-                <label class="px-3 py-1.5 rounded-lg bg-white hover:bg-indigo-50 text-indigo-700 border border-indigo-200 text-xs font-semibold cursor-pointer transition shadow-sm">
-                  + Pilih / Jepret Foto
-                  <input type="file" id="revision-image-input" accept="image/*" capture="environment" class="hidden" onchange="handleRevisionImage(event)" />
-                </label>
+                <div class="flex items-center gap-1.5">
+                  <button id="clear-all-photos-btn" onclick="clearAllRevisionImages()" class="hidden px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-[11px] font-semibold transition">
+                    Hapus Semua
+                  </button>
+                  <label class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold cursor-pointer transition shadow-2xs flex items-center gap-1">
+                    <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                    <span>Pilih Banyak Foto</span>
+                    <input type="file" id="revision-image-input" accept="image/*" multiple class="hidden" onchange="handleMultipleRevisionImages(event)" />
+                  </label>
+                </div>
               </div>
-              <div id="image-preview-box" class="hidden mt-2 relative rounded-xl overflow-hidden border border-slate-300 bg-white">
-                <img id="revision-image-preview" src="" alt="Preview Coretan" class="max-h-40 w-full object-contain bg-slate-100" />
-                <button onclick="removeRevisionImage()" title="Hapus Foto" class="absolute top-2 right-2 p-1.5 rounded-lg bg-rose-600 text-white hover:bg-rose-700 shadow">
-                  <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-                </button>
-              </div>
-              <p id="image-empty-hint" class="text-[11px] text-slate-400">AI 1 (Gemini Vision) akan membaca tulisan tangan & tanda panah coretan dosen.</p>
+
+              <!-- Thumbnail Grid for Multiple Images -->
+              <div id="multi-image-grid" class="hidden grid-cols-3 sm:grid-cols-4 gap-2 mt-2.5 max-h-48 overflow-y-auto p-1"></div>
+
+              <p id="image-empty-hint" class="text-[11px] text-slate-500 leading-relaxed">
+                Bisa pilih <strong>banyak foto sekaligus</strong> dari galeri, seret (*drag & drop*) ke kotak ini, atau tempel screenshot pakai <strong>Ctrl+V</strong>. Semua lembar dibaca bersamaan oleh Gemini.
+              </p>
             </div>
 
             <!-- Voice Note Recorder & Uploader -->
             <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70">
               <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-                <span class="text-xs font-semibold text-slate-700 flex items-center gap-1.5">
+                <span class="text-xs font-bold text-slate-700 flex items-center gap-1.5">
                   <i data-lucide="mic" class="w-4 h-4 text-rose-600"></i>
                   Voice Note Bimbingan (VN)
                 </span>
                 <div class="flex items-center gap-1.5">
-                  <button id="record-vn-btn" onclick="toggleVoiceRecording()" class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold transition flex items-center gap-1.5 shadow-sm">
+                  <button id="record-vn-btn" onclick="toggleVoiceRecording()" class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold transition flex items-center gap-1.5 shadow-2xs">
                     <span id="record-dot" class="w-2 h-2 rounded-full bg-white"></span>
                     <span id="record-btn-text">Rekam Suara</span>
                   </button>
-                  <label class="px-2.5 py-1.5 rounded-lg bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 text-xs font-medium cursor-pointer transition">
+                  <label class="px-2.5 py-1.5 rounded-lg bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 text-xs font-semibold cursor-pointer transition">
                     Upload VN
                     <input type="file" id="vn-file-input" accept="audio/*,.ogg,.m4a,.mp3,.wav" class="hidden" onchange="handleAudioUpload(event)" />
                   </label>
                 </div>
               </div>
 
-              <!-- Recording Active Status -->
               <div id="recording-status-bar" class="hidden items-center justify-between px-3 py-2 rounded-lg bg-rose-50 border border-rose-200 text-rose-700 text-xs mb-2">
-                <span class="flex items-center gap-2 font-medium">
+                <span class="flex items-center gap-2 font-semibold">
                   <span class="w-2.5 h-2.5 rounded-full bg-rose-600 pulse-ring"></span>
                   Merekam suara... <strong id="recording-timer">00:00</strong>
                 </span>
-                <button onclick="toggleVoiceRecording()" class="underline font-semibold">Selesai</button>
+                <button onclick="toggleVoiceRecording()" class="underline font-bold">Selesai</button>
               </div>
 
-              <!-- Audio Player Preview -->
               <div id="audio-preview-box" class="hidden mt-2 flex items-center gap-2 bg-white p-2 rounded-xl border border-slate-200">
                 <audio id="vn-audio-player" controls class="h-8 flex-1"></audio>
                 <button onclick="removeRevisionAudio()" title="Hapus Audio" class="p-1.5 rounded-lg text-rose-600 hover:bg-rose-50">
@@ -354,30 +413,30 @@
         <div class="px-5 py-4 bg-slate-50 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3">
           <div class="text-xs text-slate-500 flex items-center gap-2">
             <i data-lucide="sparkles" class="w-4 h-4 text-indigo-600 shrink-0"></i>
-            <span>AI 1 akan membedah revisi menjadi <strong>Checklist Tugas</strong> & kata kunci <strong>Jurnal/Buku</strong>.</span>
+            <span>AI 1 membedah semua foto + VN + catatan menjadi <strong>Checklist Bab Ini</strong> & kata kunci <strong>Jurnal/Buku</strong>.</span>
           </div>
-          <button id="btn-step1-analyze" onclick="runStep1AnalyzeAndSearch()" class="w-full sm:w-auto px-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm shadow-sm transition flex items-center justify-center gap-2">
+          <button id="btn-step1-analyze" onclick="runStep1AnalyzeAndSearch()" class="w-full sm:w-auto px-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-sm transition flex items-center justify-center gap-2">
             <i data-lucide="scan-search" class="w-4 h-4"></i>
             <span>1. Bedah Revisi & Cari Referensi</span>
           </button>
         </div>
 
-        <!-- Step 1 AI Analysis Summary (Hidden until run) -->
+        <!-- Step 1 AI Analysis Summary -->
         <div id="step1-analysis-result" class="hidden px-5 py-4 bg-indigo-50/60 border-t border-indigo-100 space-y-2">
           <div class="flex items-center justify-between">
             <h3 class="text-xs font-bold uppercase tracking-wider text-indigo-900 flex items-center gap-1.5">
               <i data-lucide="bot" class="w-4 h-4 text-indigo-600"></i>
-              Hasil Bedah AI 1 (Transkrip VN, OCR Foto & Strategi Revisi)
+              Hasil Bedah AI 1 (Transkrip VN, OCR Multi-Foto & Strategi Revisi)
             </h3>
-            <span class="text-[11px] text-indigo-600 font-medium">Otomatis masuk ke Checklist Kiri</span>
+            <span class="text-[11px] text-indigo-600 font-semibold">Otomatis masuk ke Checklist Kiri</span>
           </div>
           <div id="step1-analysis-text" class="text-xs sm:text-sm text-slate-700 leading-relaxed whitespace-pre-line bg-white p-3.5 rounded-xl border border-indigo-100"></div>
         </div>
       </section>
 
       <!-- STEP 2: PENCARI JURNAL & BUKU NYATA (ANTI-HALUSINASI) -->
-      <section class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-        <div class="px-5 py-4 bg-slate-50/70 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
+      <section class="bg-white rounded-2xl border border-slate-200 shadow-2xs overflow-hidden">
+        <div class="px-5 py-4 bg-slate-50/80 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
           <div class="flex items-center gap-2.5">
             <span class="w-7 h-7 rounded-lg bg-emerald-600 text-white font-bold text-xs flex items-center justify-center">2</span>
             <div>
@@ -385,44 +444,59 @@
               <p class="text-xs text-slate-500">Data ditarik langsung dari Crossref, OpenAlex & Google Books API. Centang sumber yang valid untuk dikutip AI.</p>
             </div>
           </div>
-          <button onclick="toggleManualSourceForm()" class="px-3 py-2 rounded-xl bg-white hover:bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-semibold shadow-sm transition flex items-center gap-1.5">
+          <button onclick="toggleManualSourceForm()" class="px-3 py-2 rounded-xl bg-white hover:bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-bold shadow-2xs transition flex items-center gap-1.5">
             <i data-lucide="book-plus" class="w-4 h-4"></i>
-            <span>+ Tambah Buku Fisik / Sumber Manual</span>
+            <span>+ Tambah Buku Fisik / PDF Manual</span>
           </button>
         </div>
 
-        <!-- Collapsible Manual Source / Physical Book OCR Form -->
+        <!-- Collapsible Manual Source / Physical Book OCR / Local PDF Form -->
         <div id="manual-source-panel" class="hidden p-5 bg-emerald-50/50 border-b border-emerald-100 space-y-4">
           <div class="flex items-center justify-between">
-            <h3 class="text-sm font-bold text-emerald-950">Tambah Referensi Manual (Buku Fisik / PDF Koleksi Sendiri)</h3>
+            <h3 class="text-sm font-bold text-emerald-950">Tambah Referensi Manual (Buku Fisik / File PDF Koleksi Sendiri)</h3>
             <button onclick="toggleManualSourceForm()" class="text-slate-400 hover:text-slate-700">
               <i data-lucide="x" class="w-4 h-4"></i>
             </button>
           </div>
 
-          <!-- Smart Book Photo Extractor -->
-          <div class="p-3.5 rounded-xl bg-white border border-emerald-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-            <div>
-              <p class="text-xs font-semibold text-slate-800">Ekstrak Otomatis dari Foto Halaman Balik Judul Buku (ISBN/Penerbit)</p>
-              <p class="text-[11px] text-slate-500">Foto halaman hak cipta buku fisik kamu, AI akan mengisi form di bawah otomatis.</p>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <!-- Photo OCR for Physical Book -->
+            <div class="p-3.5 rounded-xl bg-white border border-emerald-200 flex items-center justify-between gap-3">
+              <div>
+                <p class="text-xs font-bold text-slate-800">Foto Halaman Balik Judul Buku</p>
+                <p class="text-[11px] text-slate-500">AI membaca ISBN, penerbit, tahun & halaman kutipan otomatis.</p>
+              </div>
+              <label class="shrink-0 px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold cursor-pointer transition flex items-center gap-1.5">
+                <i data-lucide="camera" class="w-4 h-4"></i>
+                <span>Foto Buku</span>
+                <input type="file" accept="image/*" multiple class="hidden" onchange="extractBookMetadataFromPhoto(event)" />
+              </label>
             </div>
-            <label class="shrink-0 px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold cursor-pointer transition flex items-center gap-1.5">
-              <i data-lucide="scan-line" class="w-4 h-4"></i>
-              <span>Foto Info Buku</span>
-              <input type="file" accept="image/*" capture="environment" class="hidden" onchange="extractBookMetadataFromPhoto(event)" />
-            </label>
+
+            <!-- Upload Local Reference PDF -->
+            <div class="p-3.5 rounded-xl bg-white border border-emerald-200 flex items-center justify-between gap-3">
+              <div>
+                <p class="text-xs font-bold text-slate-800">Upload PDF Jurnal Koleksi Sendiri</p>
+                <p class="text-[11px] text-slate-500">AI mengekstrak judul, penulis, tahun & temuan utama dari PDF.</p>
+              </div>
+              <label class="shrink-0 px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold cursor-pointer transition flex items-center gap-1.5">
+                <i data-lucide="file-up" class="w-4 h-4"></i>
+                <span>Upload PDF</span>
+                <input type="file" accept=".pdf" class="hidden" onchange="extractReferenceFromPDF(event)" />
+              </label>
+            </div>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
             <input type="text" id="man-authors" placeholder="Penulis (mis: Sugiyono)" class="px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs" />
-            <input type="text" id="man-year" placeholder="Tahun (mis: 2022)" class="px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs" />
+            <input type="text" id="man-year" placeholder="Tahun (mis: 2023)" class="px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs" />
             <input type="text" id="man-title" placeholder="Judul Buku / Artikel" class="px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs sm:col-span-2" />
             <input type="text" id="man-publisher" placeholder="Penerbit / Nama Jurnal & Kota" class="px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs" />
             <input type="text" id="man-page" placeholder="Halaman / DOI / ISBN (mis: hlm. 45)" class="px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs" />
-            <input type="text" id="man-quote" placeholder="Intisari / kutipan penting dari halaman tsb..." class="px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs sm:col-span-2" />
+            <input type="text" id="man-quote" placeholder="Intisari / kutipan penting dari sumber tsb..." class="px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs sm:col-span-2" />
           </div>
           <div class="flex justify-end">
-            <button onclick="addManualReference()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition">
+            <button onclick="addManualReference()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">
               Simpan & Centang Sumber Ini
             </button>
           </div>
@@ -430,9 +504,8 @@
 
         <!-- Search Bar & Filters -->
         <div class="p-5 space-y-4">
-          <!-- Suggested Queries Pills -->
           <div id="suggested-queries-container" class="hidden flex-wrap items-center gap-2">
-            <span class="text-xs font-medium text-slate-500">Kata kunci dari AI 1:</span>
+            <span class="text-xs font-semibold text-slate-500">Kata kunci dari AI 1:</span>
             <div id="suggested-queries-list" class="flex flex-wrap gap-1.5"></div>
           </div>
 
@@ -441,50 +514,42 @@
               <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
               <input type="text" id="ref-search-input" onkeypress="if(event.key==='Enter') searchAcademicSources()" placeholder="Cari topik jurnal/buku (mis: literasi digital mahasiswa metode penelitian)..." class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
             </div>
-            <select id="ref-year-filter" class="px-3 py-2.5 rounded-xl border border-slate-200 bg-white text-xs font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+            <select id="ref-year-filter" class="px-3 py-2.5 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500">
               <option value="5">5 Tahun Terakhir (2021–2026)</option>
               <option value="10">10 Tahun Terakhir (2016–2026)</option>
               <option value="all">Semua Tahun</option>
             </select>
-            <select id="ref-type-filter" class="px-3 py-2.5 rounded-xl border border-slate-200 bg-white text-xs font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+            <select id="ref-type-filter" class="px-3 py-2.5 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500">
               <option value="all">Jurnal & Buku</option>
               <option value="journal">Khusus Jurnal Ilmiah</option>
               <option value="book">Khusus Buku Teks</option>
             </select>
-            <button id="btn-search-refs" onclick="searchAcademicSources()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs sm:text-sm transition flex items-center justify-center gap-2 shrink-0">
+            <button id="btn-search-refs" onclick="searchAcademicSources()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2 shrink-0">
               <i data-lucide="globe" class="w-4 h-4"></i>
               <span>Cari Sumber</span>
             </button>
           </div>
 
-          <!-- Selected Count Bar -->
           <div class="flex items-center justify-between pt-1">
-            <span id="selected-refs-counter" class="text-xs font-semibold text-indigo-700 bg-indigo-50 px-3 py-1 rounded-full border border-indigo-200">
+            <span id="selected-refs-counter" class="text-xs font-bold text-indigo-700 bg-indigo-50 px-3 py-1 rounded-full border border-indigo-200">
               0 Sumber Terpilih untuk Dikutip
             </span>
             <span id="search-results-status" class="text-xs text-slate-400">Menampilkan sumber terverifikasi</span>
           </div>
 
           <!-- Reference Cards Grid -->
-          <div id="references-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5 max-h-[460px] overflow-y-auto pr-1">
-            <!-- Empty state -->
-            <div class="col-span-full py-10 text-center border-2 border-dashed border-slate-200 rounded-2xl">
-              <i data-lucide="library" class="w-8 h-8 text-slate-300 mx-auto mb-2"></i>
-              <p class="text-sm font-medium text-slate-600">Belum ada hasil pencarian referensi</p>
-              <p class="text-xs text-slate-400 mt-1">Klik "1. Bedah Revisi & Cari Referensi" di atas atau ketik kata kunci topik skripsimu.</p>
-            </div>
-          </div>
+          <div id="references-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5 max-h-[460px] overflow-y-auto pr-1"></div>
         </div>
 
         <!-- Step 2 -> Step 3 Action Bar -->
         <div class="px-5 py-4 bg-slate-50 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3">
           <div class="text-xs text-slate-500 flex items-center gap-2">
             <i data-lucide="shield-check" class="w-4 h-4 text-emerald-600 shrink-0"></i>
-            <span>AI 2 (Penulis) & AI 3 (Auditor) hanya mengutip sumber yang kamu <strong>centang</strong> di atas.</span>
+            <span>AI 2 (Penulis) & AI 3 (Auditor) mengacu pada <strong>Pedoman Skripsi</strong>, <strong>Benang Merah</strong> & sumber tercentang.</span>
           </div>
-          <button id="btn-step3-generate" onclick="runStep3WriteAndAudit()" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-slate-900 hover:bg-indigo-700 text-white font-semibold text-sm shadow-md transition flex items-center justify-center gap-2">
+          <button id="btn-step3-generate" onclick="runStep3WriteAndAudit()" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-slate-900 hover:bg-indigo-700 text-white font-bold text-sm shadow-md transition flex items-center justify-center gap-2">
             <i data-lucide="wand-2" class="w-4 h-4"></i>
-            <span>2. Tulis Narasi & Audit Multi-AI</span>
+            <span id="btn-step3-label">2. Tulis Narasi Bab 1 & Audit Multi-AI</span>
           </button>
         </div>
       </section>
@@ -494,48 +559,46 @@
         <div class="flex items-center gap-2.5">
           <span class="w-7 h-7 rounded-lg bg-slate-900 text-white font-bold text-xs flex items-center justify-center">3</span>
           <div>
-            <h2 class="font-bold text-slate-900 text-base">Hasil Revisi Terpisah & Audit Penguji</h2>
+            <h2 id="step3-chapter-heading" class="font-bold text-slate-900 text-base">Hasil Revisi Terpisah & Audit Penguji — Bab 1</h2>
             <p class="text-xs text-slate-500">Narasi naskah dan catatan kaki dipisah agar rapi saat disalin ke Microsoft Word.</p>
           </div>
         </div>
 
         <!-- Output Box 1: Narasi Utama (Naskah) -->
-        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-2xs overflow-hidden">
           <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-2">
               <i data-lucide="file-check-2" class="w-4 h-4 text-indigo-600"></i>
               <h3 class="font-bold text-sm text-slate-900">Kotak 1: Narasi Utama (Naskah Siap Tempel)</h3>
             </div>
             <div class="flex flex-wrap items-center gap-1.5">
-              <button id="toggle-diff-btn" onclick="toggleDiffView()" class="px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 text-xs font-medium transition flex items-center gap-1.5">
+              <button id="toggle-diff-btn" onclick="toggleDiffView()" class="px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 text-xs font-semibold transition flex items-center gap-1.5">
                 <i data-lucide="git-compare" class="w-3.5 h-3.5 text-amber-600"></i>
-                <span>Lihat Perbandingan (Diff)</span>
+                <span>Mode Diff (Lama vs Baru)</span>
               </button>
-              <button onclick="copyNarrativeText()" class="px-3 py-1.5 rounded-lg bg-white hover:bg-indigo-50 text-indigo-700 border border-indigo-200 text-xs font-semibold transition flex items-center gap-1.5">
+              <button onclick="copyNarrativeText()" class="px-3 py-1.5 rounded-lg bg-white hover:bg-indigo-50 text-indigo-700 border border-indigo-200 text-xs font-bold transition flex items-center gap-1.5">
                 <i data-lucide="copy" class="w-3.5 h-3.5"></i>
                 <span>Copy Naskah</span>
               </button>
-              <button onclick="applyRevisedDraftAsNewVersion()" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition flex items-center gap-1.5">
+              <button onclick="applyRevisedDraftAsNewVersion()" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition flex items-center gap-1.5">
                 <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
-                <span>Simpan Jadi Versi Baru</span>
+                <span>Simpan ke Draf Bab</span>
               </button>
-              <button onclick="exportWordDoc()" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition flex items-center gap-1.5">
+              <button onclick="exportWordDoc()" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition flex items-center gap-1.5">
                 <i data-lucide="file-down" class="w-3.5 h-3.5"></i>
                 <span>Download Word (.doc)</span>
               </button>
             </div>
           </div>
 
-          <!-- Narrative Content -->
           <div id="output-narrative-view" class="p-6 font-serif text-sm sm:text-[15px] leading-[1.9] text-slate-800 whitespace-pre-line min-h-[160px]">
-            <span class="font-sans text-xs text-slate-400 italic">Hasil penulisan ulang narasi skripsi dengan penanda kutipan [FN-1], [FN-2] akan muncul di sini setelah kamu menekan tombol "2. Tulis Narasi & Audit Multi-AI".</span>
+            <span class="font-sans text-xs text-slate-400 italic">Hasil penulisan ulang narasi bab aktif akan muncul di sini setelah kamu menekan tombol "2. Tulis Narasi & Audit Multi-AI".</span>
           </div>
 
-          <!-- Diff View (Hidden by default) -->
           <div id="output-diff-view" class="hidden p-5 bg-slate-50 border-t border-slate-200">
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div class="p-4 rounded-xl bg-rose-50/60 border border-rose-200">
-                <p class="text-xs font-bold text-rose-800 mb-2 uppercase">Draf Sebelumnya</p>
+                <p class="text-xs font-bold text-rose-800 mb-2 uppercase">Draf Bab Sebelumnya</p>
                 <div id="diff-old-text" class="text-xs leading-relaxed text-slate-700 whitespace-pre-line font-serif"></div>
               </div>
               <div class="p-4 rounded-xl bg-emerald-50/60 border border-emerald-200">
@@ -548,15 +611,14 @@
 
         <!-- Grid for Box 2 (Citations) & Box 3 (Audit & Examiner) -->
         <div class="grid grid-cols-1 xl:grid-cols-2 gap-5">
-          
           <!-- Output Box 2: Footnote & Daftar Pustaka -->
-          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-2xs overflow-hidden flex flex-col">
             <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between gap-2">
               <div class="flex items-center gap-2">
                 <i data-lucide="quote" class="w-4 h-4 text-emerald-600"></i>
                 <h3 class="font-bold text-sm text-slate-900">Kotak 2: Footnote & Daftar Pustaka</h3>
               </div>
-              <button onclick="copyAllCitations()" class="px-3 py-1.5 rounded-lg bg-white hover:bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-semibold transition flex items-center gap-1.5">
+              <button onclick="copyAllCitations()" class="px-3 py-1.5 rounded-lg bg-white hover:bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-bold transition flex items-center gap-1.5">
                 <i data-lucide="copy" class="w-3.5 h-3.5"></i>
                 <span>Copy Semua Sitasi</span>
               </button>
@@ -578,21 +640,20 @@
           </div>
 
           <!-- Output Box 3: Audit Pakem, Benang Merah & Simulasi Penguji -->
-          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-2xs overflow-hidden flex flex-col">
             <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between gap-2">
               <div class="flex items-center gap-2">
                 <i data-lucide="shield-alert" class="w-4 h-4 text-amber-600"></i>
                 <h3 class="font-bold text-sm text-slate-900">Kotak 3: Audit Pakem & Simulasi Penguji (AI 3)</h3>
               </div>
-              <span class="px-2 py-0.5 rounded-full text-[11px] font-medium bg-amber-100 text-amber-800">Quality Control</span>
+              <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-800">Quality Control</span>
             </div>
             <div id="output-audit-container" class="p-5 space-y-4 flex-1 text-xs leading-relaxed text-slate-700">
               <p class="text-slate-400 italic">
-                AI 3 akan memeriksa kepatuhan tulisan terhadap Pedoman Skripsi, mengecek konsistensi "Benang Merah" argumen, dan menyiapkan 3 pertanyaan kritis ala dosen penguji sidang.
+                AI 3 akan memeriksa kepatuhan tulisan terhadap Pedoman Skripsi, mengecek konsistensi Benang Merah antar-bab, dan menyiapkan 3 pertanyaan kritis ala dosen penguji sidang.
               </p>
             </div>
           </div>
-
         </div>
       </section>
 
@@ -600,7 +661,7 @@
   </div>
 
   <!-- MODAL 1: MULTI-AI API SETTINGS -->
-  <div id="settings-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+  <div id="settings-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
     <div class="bg-white rounded-2xl max-w-2xl w-full shadow-2xl border border-slate-200 overflow-hidden my-8">
       <div class="px-6 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
         <div class="flex items-center gap-2.5">
@@ -618,31 +679,31 @@
       </div>
 
       <div class="p-6 space-y-5 max-h-[75vh] overflow-y-auto">
-        <!-- Smart Fallback Info -->
         <div class="p-3.5 rounded-xl bg-indigo-50 border border-indigo-200 text-xs text-indigo-900 leading-relaxed">
-          <strong>Mode Fleksibel (Smart Fallback):</strong> Jika kamu hanya mengisi <strong>Google AI Studio (Gemini)</strong> dan mengosongkan Groq/OpenRouter, maka AI 2 dan AI 3 otomatis menggunakan Gemini dengan peran sistem yang berbeda. Jika ketiganya diisi, sistem menjalankan 3 mesin AI yang berbeda secara berantai.
+          <strong>Mode Fleksibel (Smart Fallback):</strong> Jika kamu hanya mengisi <strong>Google AI Studio (Gemini)</strong> dan mengosongkan Groq/OpenRouter, maka AI 2 dan AI 3 otomatis menggunakan Gemini dengan peran sistem yang berbeda. Jika ketiganya diisi, sistem menjalankan 3 mesin AI berbeda secara berantai.
         </div>
 
         <!-- AI 1: Google AI Studio (Gemini) -->
         <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/60 space-y-3">
           <div class="flex items-center justify-between">
             <div>
-              <span class="px-2 py-0.5 rounded bg-indigo-600 text-white text-[10px] font-bold uppercase">AI 1 • Mata, Telinga & Ekstraktor (Wajib)</span>
+              <span class="px-2 py-0.5 rounded bg-indigo-600 text-white text-[10px] font-bold uppercase">AI 1 • Mata (Multi-Foto), Telinga (VN) & Ekstraktor (Wajib)</span>
               <h4 class="font-bold text-sm text-slate-900 mt-1">Google AI Studio (Gemini API)</h4>
             </div>
-            <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener" class="text-xs font-semibold text-indigo-600 hover:underline flex items-center gap-1">
+            <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" class="text-xs font-bold text-indigo-600 hover:underline flex items-center gap-1">
               Ambil Key Gratis <i data-lucide="external-link" class="w-3 h-3"></i>
             </a>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div class="sm:col-span-2">
-              <label class="block text-[11px] font-semibold text-slate-600 mb-1">Gemini API Key</label>
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">Gemini API Key</label>
               <input type="password" id="cfg-gemini-key" placeholder="AIzaSy..." class="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500" />
             </div>
             <div>
-              <label class="block text-[11px] font-semibold text-slate-600 mb-1">Model Gemini</label>
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">Model Gemini</label>
               <select id="cfg-gemini-model" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 text-xs">
                 <option value="gemini-2.5-flash">gemini-2.5-flash (Direkomendasikan)</option>
+                <option value="gemini-2.5-pro">gemini-2.5-pro</option>
                 <option value="gemini-2.0-flash">gemini-2.0-flash</option>
               </select>
             </div>
@@ -656,21 +717,21 @@
               <span class="px-2 py-0.5 rounded bg-emerald-600 text-white text-[10px] font-bold uppercase">AI 2 • Penulis Narasi Akademik (Opsional)</span>
               <h4 class="font-bold text-sm text-slate-900 mt-1">Groq Cloud API (Gratis & Cepat)</h4>
             </div>
-            <a href="https://console.groq.com/keys" target="_blank" rel="noopener" class="text-xs font-semibold text-emerald-600 hover:underline flex items-center gap-1">
+            <a href="https://console.groq.com/keys" target="_blank" rel="noopener" class="text-xs font-bold text-emerald-600 hover:underline flex items-center gap-1">
               Ambil Key Gratis <i data-lucide="external-link" class="w-3 h-3"></i>
             </a>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div class="sm:col-span-2">
-              <label class="block text-[11px] font-semibold text-slate-600 mb-1">Groq API Key (Kosongkan = Fallback ke Gemini)</label>
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">Groq API Key (Kosongkan = Fallback ke Gemini)</label>
               <input type="password" id="cfg-groq-key" placeholder="gsk_..." class="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500" />
             </div>
             <div>
-              <label class="block text-[11px] font-semibold text-slate-600 mb-1">Model Penulis</label>
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">Model Penulis</label>
               <select id="cfg-groq-model" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 text-xs">
                 <option value="llama-3.3-70b-versatile">llama-3.3-70b-versatile</option>
+                <option value="openai/gpt-oss-120b">openai/gpt-oss-120b</option>
                 <option value="qwen-qwq-32b">qwen-qwq-32b</option>
-                <option value="gemma2-9b-it">gemma2-9b-it</option>
               </select>
             </div>
           </div>
@@ -683,21 +744,21 @@
               <span class="px-2 py-0.5 rounded bg-amber-600 text-white text-[10px] font-bold uppercase">AI 3 • Auditor Pakem & Penguji (Opsional)</span>
               <h4 class="font-bold text-sm text-slate-900 mt-1">OpenRouter API (Model :free)</h4>
             </div>
-            <a href="https://openrouter.ai/keys" target="_blank" rel="noopener" class="text-xs font-semibold text-amber-600 hover:underline flex items-center gap-1">
+            <a href="https://openrouter.ai/keys" target="_blank" rel="noopener" class="text-xs font-bold text-amber-600 hover:underline flex items-center gap-1">
               Ambil Key Gratis <i data-lucide="external-link" class="w-3 h-3"></i>
             </a>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div class="sm:col-span-2">
-              <label class="block text-[11px] font-semibold text-slate-600 mb-1">OpenRouter API Key (Kosongkan = Fallback ke Gemini)</label>
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">OpenRouter API Key (Kosongkan = Fallback ke Gemini)</label>
               <input type="password" id="cfg-openrouter-key" placeholder="sk-or-v1-..." class="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-amber-500" />
             </div>
             <div>
-              <label class="block text-[11px] font-semibold text-slate-600 mb-1">Model Auditor (:free)</label>
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">Model Auditor (:free)</label>
               <select id="cfg-openrouter-model" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 text-xs">
                 <option value="deepseek/deepseek-r1:free">deepseek/deepseek-r1:free</option>
                 <option value="meta-llama/llama-3.3-70b-instruct:free">llama-3.3-70b-instruct:free</option>
-                <option value="mistralai/mistral-small-3.1-24b-instruct:free">mistral-small-3.1-24b:free</option>
+                <option value="google/gemma-3-27b-it:free">google/gemma-3-27b-it:free</option>
               </select>
             </div>
           </div>
@@ -705,19 +766,19 @@
       </div>
 
       <div class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex justify-end gap-2">
-        <button onclick="closeSettingsModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 text-xs font-semibold hover:bg-slate-100">Batal</button>
-        <button onclick="saveAPISettings()" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shadow-sm">Simpan Pengaturan</button>
+        <button onclick="closeSettingsModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 text-xs font-bold hover:bg-slate-100">Batal</button>
+        <button onclick="saveAPISettings()" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm">Simpan Pengaturan</button>
       </div>
     </div>
   </div>
 
   <!-- MODAL 2: VIEW/EDIT PEDOMAN SKRIPSI -->
-  <div id="pedoman-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+  <div id="pedoman-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-2xl w-full shadow-2xl border border-slate-200 overflow-hidden">
       <div class="px-6 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
         <div>
           <h3 class="font-bold text-slate-900 text-base">Isi Pakem / Pedoman Skripsi</h3>
-          <p class="text-xs text-slate-500">Pastikan aturan format kutipan (Footnote / APA / Bodynote) & gaya bahasa tertulis jelas di sini.</p>
+          <p class="text-xs text-slate-500">Aturan format kutipan & gaya selingkung ini mengikat seluruh Bab 1–5.</p>
         </div>
         <button onclick="closePedomanModal()" class="p-2 rounded-lg text-slate-400 hover:bg-slate-200">
           <i data-lucide="x" class="w-5 h-5"></i>
@@ -725,18 +786,29 @@
       </div>
       <div class="p-6 space-y-3">
         <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Dokumen Pedoman</label>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Nama Dokumen Pedoman</label>
           <input type="text" id="modal-pedoman-name" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs" />
         </div>
         <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">Aturan & Isi Pedoman (Otomatis diekstrak dari PDF/DOCX atau edit manual)</label>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Aturan & Isi Pedoman</label>
           <textarea id="modal-pedoman-text" rows="12" class="w-full p-3.5 rounded-xl border border-slate-300 text-xs leading-relaxed focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
         </div>
       </div>
       <div class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex justify-end gap-2">
-        <button onclick="closePedomanModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 text-xs font-semibold">Tutup</button>
-        <button onclick="savePedomanManual()" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold">Simpan Pakem</button>
+        <button onclick="closePedomanModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 text-xs font-bold">Tutup</button>
+        <button onclick="savePedomanManual()" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">Simpan Pakem</button>
       </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: PHOTO LIGHTBOX PREVIEW -->
+  <div id="photo-lightbox-modal" onclick="closePhotoLightbox()" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="relative max-w-4xl w-full flex flex-col items-center" onclick="event.stopPropagation()">
+      <div class="w-full flex items-center justify-between text-white mb-2 px-1">
+        <span id="lightbox-caption" class="text-xs font-bold">Foto 1</span>
+        <button onclick="closePhotoLightbox()" class="px-3 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-bold">Tutup ✕</button>
+      </div>
+      <img id="lightbox-img" src="" alt="Preview Foto" class="max-h-[82vh] w-auto rounded-2xl shadow-2xl border border-white/20 object-contain bg-slate-900" />
     </div>
   </div>
 
@@ -758,9 +830,20 @@
     }
 
     // =========================================================================
-    // 1. APPLICATION STATE & STORAGE (localStorage Persistence)
+    // 1. INDEXEDDB + LOCALSTORAGE PERSISTENCE ENGINE
     // =========================================================================
-    const STORAGE_KEY = 'skripsiflow_workspace_v1';
+    const DB_NAME = 'SkripsiFlowDB';
+    const DB_VERSION = 1;
+    const DB_STORE = 'workspace_store';
+    const DB_KEY = 'main_state_v2';
+
+    const CHAPTER_META = [
+      { id: 'bab1', short: 'Bab 1', title: 'Bab 1 (Pendahuluan)' },
+      { id: 'bab2', short: 'Bab 2', title: 'Bab 2 (Tinjauan Pustaka)' },
+      { id: 'bab3', short: 'Bab 3', title: 'Bab 3 (Metodologi)' },
+      { id: 'bab4', short: 'Bab 4', title: 'Bab 4 (Hasil & Pembahasan)' },
+      { id: 'bab5', short: 'Bab 5', title: 'Bab 5 (Penutup)' }
+    ];
 
     const DEFAULT_PEDOMAN = `ATURAN BAKU PENULISAN SKRIPSI (PAKEM DEFAULT):
 1. Gaya Bahasa: Bahasa Indonesia ragam ilmiah formal sesuai PUEBI/EYD V, objektif, menggunakan kalimat pasif (menghindari kata ganti orang pertama seperti "saya", "aku", "penulis" secara berlebihan).
@@ -768,7 +851,28 @@
 3. Sistem Sitasi: Gunakan penanda [FN-1], [FN-2] di dalam teks untuk catatan kaki (Footnote), dan susun Daftar Pustaka secara alfabetis (Nama Belakang, Nama Depan. Tahun. Judul. Kota: Penerbit).
 4. Kualitas Referensi: Prioritaskan jurnal ilmiah 5-10 tahun terakhir dan buku teks babon. Dilarang mengarang sumber atau halaman.`;
 
+    function createEmptyChapterData() {
+      return {
+        status: 'Belum Mulai', // 'Belum Mulai' | 'Dalam Revisi' | 'Selesai ✓'
+        draft: '',
+        revisionNotes: '',
+        benangMerah: '',
+        benangMerahLocked: false,
+        versions: [], // { id, label, timestamp, content }
+        checklist: [], // { id, text, done }
+        lastOutput: {
+          oldDraft: '',
+          narrative: '',
+          footnotes: [],
+          bibliography: [],
+          audit: null
+        }
+      };
+    }
+
     let state = {
+      activeChapter: 'bab1',
+      citationMode: 'Sesuai File Pedoman',
       apiKeys: {
         geminiKey: '',
         geminiModel: 'gemini-2.5-flash',
@@ -782,58 +886,161 @@
         content: DEFAULT_PEDOMAN,
         isCustom: false
       },
-      currentDraft: '',
-      versions: [], // { id, label, timestamp, content }
-      checklist: [], // { id, text, done }
-      references: [], // { id, title, authors, year, venue, doiOrIsbn, snippet, url, type, selected }
-      lastOutput: {
-        oldDraft: '',
-        narrative: '',
-        footnotes: [],
-        bibliography: [],
-        audit: null
-      }
+      chapters: {
+        bab1: createEmptyChapterData(),
+        bab2: createEmptyChapterData(),
+        bab3: createEmptyChapterData(),
+        bab4: createEmptyChapterData(),
+        bab5: createEmptyChapterData()
+      },
+      references: [] // Shared pool of verified academic references across chapters
     };
 
-    // Temporary multimodal buffers (in-memory for current session)
-    let revisionImage = null; // { base64, mimeType }
+    // Multi-Photo & Audio temporary buffers for active session
+    let revisionImages = []; // Array of { id, name, dataUrl, base64, mimeType }
     let revisionAudio = null; // { base64, mimeType }
     let mediaRecorder = null;
     let audioChunks = [];
     let recordingInterval = null;
     let recordingSeconds = 0;
 
-    // Load saved state from localStorage
-    function loadState() {
+    function getActiveChapter() {
+      if (!state.chapters[state.activeChapter]) {
+        state.chapters[state.activeChapter] = createEmptyChapterData();
+      }
+      return state.chapters[state.activeChapter];
+    }
+
+    // Load API Keys from localStorage (preserving existing keys from v1 if present)
+    function loadAPIKeysFromLocalStorage() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          state = {
-            ...state,
-            ...parsed,
-            apiKeys: { ...state.apiKeys, ...(parsed.apiKeys || {}) },
-            pedoman: { ...state.pedoman, ...(parsed.pedoman || {}) },
-            lastOutput: { ...state.lastOutput, ...(parsed.lastOutput || {}) }
-          };
+        const savedKeysRaw = localStorage.getItem('skripsiflow_keys');
+        if (savedKeysRaw) {
+          const parsed = JSON.parse(savedKeysRaw);
+          state.apiKeys = { ...state.apiKeys, ...parsed };
+        }
+        // Also check individual fallback keys or legacy v1 storage
+        const legacyV1 = localStorage.getItem('skripsiflow_workspace_v1');
+        if (legacyV1 && !state.apiKeys.geminiKey) {
+          const v1Parsed = JSON.parse(legacyV1);
+          if (v1Parsed.apiKeys) {
+            state.apiKeys = { ...state.apiKeys, ...v1Parsed.apiKeys };
+          }
+        }
+        if (localStorage.getItem('gemini_key') && !state.apiKeys.geminiKey) {
+          state.apiKeys.geminiKey = localStorage.getItem('gemini_key');
+        }
+        if (localStorage.getItem('groq_key') && !state.apiKeys.groqKey) {
+          state.apiKeys.groqKey = localStorage.getItem('groq_key');
+        }
+        if (localStorage.getItem('openrouter_key') && !state.apiKeys.openrouterKey) {
+          state.apiKeys.openrouterKey = localStorage.getItem('openrouter_key');
         }
       } catch (e) {
-        console.error('Gagal memuat state dari localStorage:', e);
+        console.warn('Gagal membaca API keys dari localStorage:', e);
       }
     }
 
-    function saveState() {
+    function persistAPIKeysToLocalStorage() {
       try {
-        state.currentDraft = document.getElementById('draft-textarea').value;
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        localStorage.setItem('skripsiflow_keys', JSON.stringify(state.apiKeys));
+        localStorage.setItem('gemini_key', state.apiKeys.geminiKey || '');
+        localStorage.setItem('groq_key', state.apiKeys.groqKey || '');
+        localStorage.setItem('openrouter_key', state.apiKeys.openrouterKey || '');
       } catch (e) {
-        console.warn('Penyimpanan lokal penuh atau gagal:', e);
-        showToast('Peringatan: Memori browser penuh. Gunakan Export (.json) untuk mencadangkan data.', 'warning');
+        console.warn('Gagal menyimpan API keys ke localStorage:', e);
+      }
+    }
+
+    // IndexedDB Helper Functions
+    function openWorkspaceDB() {
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open(DB_NAME, DB_VERSION);
+        req.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains(DB_STORE)) {
+            db.createObjectStore(DB_STORE);
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function loadStateFromDB() {
+      loadAPIKeysFromLocalStorage();
+      try {
+        const db = await openWorkspaceDB();
+        const saved = await new Promise((resolve, reject) => {
+          const tx = db.transaction(DB_STORE, 'readonly');
+          const store = tx.objectStore(DB_STORE);
+          const getReq = store.get(DB_KEY);
+          getReq.onsuccess = () => resolve(getReq.result);
+          getReq.onerror = () => reject(getReq.error);
+        });
+
+        if (saved) {
+          const preservedKeys = { ...state.apiKeys };
+          state = {
+            ...state,
+            ...saved,
+            apiKeys: preservedKeys,
+            pedoman: { ...state.pedoman, ...(saved.pedoman || {}) },
+            chapters: {
+              bab1: { ...createEmptyChapterData(), ...(saved.chapters?.bab1 || {}) },
+              bab2: { ...createEmptyChapterData(), ...(saved.chapters?.bab2 || {}) },
+              bab3: { ...createEmptyChapterData(), ...(saved.chapters?.bab3 || {}) },
+              bab4: { ...createEmptyChapterData(), ...(saved.chapters?.bab4 || {}) },
+              bab5: { ...createEmptyChapterData(), ...(saved.chapters?.bab5 || {}) }
+            }
+          };
+        } else {
+          // Migrate legacy v1 data if user upgraded from v1
+          const legacyRaw = localStorage.getItem('skripsiflow_workspace_v1');
+          if (legacyRaw) {
+            const leg = JSON.parse(legacyRaw);
+            if (leg.pedoman) state.pedoman = leg.pedoman;
+            if (leg.currentDraft) state.chapters.bab1.draft = leg.currentDraft;
+            if (Array.isArray(leg.versions)) state.chapters.bab1.versions = leg.versions;
+            if (Array.isArray(leg.checklist)) state.chapters.bab1.checklist = leg.checklist;
+            if (Array.isArray(leg.references)) state.references = leg.references;
+            if (leg.lastOutput) state.chapters.bab1.lastOutput = leg.lastOutput;
+            await saveStateToDB();
+          }
+        }
+      } catch (e) {
+        console.error('Gagal memuat IndexedDB:', e);
+      }
+    }
+
+    async function saveStateToDB() {
+      // Sync current form inputs into active chapter object before persisting
+      const ch = getActiveChapter();
+      const draftEl = document.getElementById('draft-textarea');
+      const notesEl = document.getElementById('revision-notes-textarea');
+      const bmEl = document.getElementById('benang-merah-textarea');
+      if (draftEl) ch.draft = draftEl.value;
+      if (notesEl) ch.revisionNotes = notesEl.value;
+      if (bmEl) ch.benangMerah = bmEl.value;
+
+      try {
+        const db = await openWorkspaceDB();
+        const stateClone = JSON.parse(JSON.stringify(state));
+        delete stateClone.apiKeys; // Keep API keys strictly in localStorage
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction(DB_STORE, 'readwrite');
+          const store = tx.objectStore(DB_STORE);
+          const putReq = store.put(stateClone, DB_KEY);
+          putReq.onsuccess = () => resolve();
+          putReq.onerror = () => reject(putReq.error);
+        });
+      } catch (e) {
+        console.error('Gagal menyimpan ke IndexedDB:', e);
       }
     }
 
     // =========================================================================
-    // 2. UI RENDERING & HELPERS
+    // 2. UI RENDERING, CHAPTER SWITCHING & HELPERS
     // =========================================================================
     function showToast(message, type = 'info') {
       const container = document.getElementById('toast-container');
@@ -844,12 +1051,10 @@
         error: 'bg-rose-700 text-white border-rose-600'
       };
       const toast = document.createElement('div');
-      toast.className = `pointer-events-auto px-4 py-3 rounded-xl border shadow-lg text-xs font-medium flex items-center justify-between gap-3 transition-all duration-300 ${colors[type] || colors.info}`;
+      toast.className = `pointer-events-auto px-4 py-3 rounded-xl border shadow-lg text-xs font-semibold flex items-center justify-between gap-3 transition-all duration-300 ${colors[type] || colors.info}`;
       toast.innerHTML = `<span>${escapeHTML(message)}</span><button onclick="this.parentElement.remove()" class="opacity-75 hover:opacity-100 font-bold">✕</button>`;
       container.appendChild(toast);
-      setTimeout(() => {
-        if (toast.parentElement) toast.remove();
-      }, 4500);
+      setTimeout(() => { if (toast.parentElement) toast.remove(); }, 4500);
     }
 
     function setLoading(isLoading, title = 'Memproses dengan AI...', subtitle = 'Mohon tunggu sebentar...') {
@@ -869,8 +1074,7 @@
     }
 
     function toggleSidebar() {
-      const sidebar = document.getElementById('left-sidebar');
-      sidebar.classList.toggle('hidden');
+      document.getElementById('left-sidebar').classList.toggle('hidden');
     }
 
     function updateWordCount() {
@@ -879,41 +1083,119 @@
       document.getElementById('draft-word-count').textContent = `${words} kata`;
     }
 
+    function switchChapter(chapterId) {
+      if (!CHAPTER_META.some(c => c.id === chapterId)) return;
+      saveStateToDB();
+      state.activeChapter = chapterId;
+      saveStateToDB();
+      renderAllUI();
+      const meta = CHAPTER_META.find(c => c.id === chapterId);
+      showToast(`Beralih ke ${meta.title}`, 'info');
+    }
+
+    function changeActiveChapterStatus(newStatus) {
+      const ch = getActiveChapter();
+      ch.status = newStatus;
+      saveStateToDB();
+      renderChapterTabs();
+    }
+
+    function changeCitationMode(mode) {
+      state.citationMode = mode;
+      saveStateToDB();
+      showToast(`Mode format kutipan diatur ke: ${mode}`, 'info');
+    }
+
+    function renderChapterTabs() {
+      const container = document.getElementById('chapter-tabs-container');
+      container.innerHTML = CHAPTER_META.map(meta => {
+        const ch = state.chapters[meta.id] || createEmptyChapterData();
+        const isActive = state.activeChapter === meta.id;
+
+        let statusPill = '';
+        if (ch.status === 'Selesai ✓') {
+          statusPill = `<span class="px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-emerald-100 text-emerald-800">Selesai ✓</span>`;
+        } else if (ch.status === 'Dalam Revisi') {
+          statusPill = `<span class="px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-amber-100 text-amber-800">Revisi</span>`;
+        } else {
+          statusPill = `<span class="px-1.5 py-0.5 rounded-md text-[10px] font-semibold bg-slate-200/80 text-slate-600">Belum</span>`;
+        }
+
+        return `
+          <button onclick="switchChapter('${meta.id}')" class="shrink-0 flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold border transition ${isActive ? 'bg-indigo-600 text-white border-indigo-600 shadow-xs' : 'bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-200'}">
+            <span>${meta.short}</span>
+            ${ch.benangMerahLocked ? `<i data-lucide="lock" class="w-3 h-3 ${isActive ? 'text-indigo-200' : 'text-indigo-600'}" title="Benang Merah Terkunci"></i>` : ''}
+            ${statusPill}
+          </button>
+        `;
+      }).join('');
+    }
+
     function renderAllUI() {
-      // 1. Draft textarea
-      document.getElementById('draft-textarea').value = state.currentDraft || '';
+      const ch = getActiveChapter();
+      const meta = CHAPTER_META.find(c => c.id === state.activeChapter);
+      const currentIdx = CHAPTER_META.findIndex(c => c.id === state.activeChapter);
+      const nextMeta = CHAPTER_META[currentIdx + 1];
+
+      // 1. Chapter Tabs & Status Selector
+      renderChapterTabs();
+      document.getElementById('active-chapter-status-select').value = ch.status || 'Belum Mulai';
+
+      // 2. Chapter-specific Headings & Inputs
+      document.getElementById('sidebar-checklist-title').textContent = `Checklist Revisi ${meta.short}`;
+      document.getElementById('sidebar-versions-title').textContent = `Riwayat Versi ${meta.short}`;
+      document.getElementById('step1-chapter-heading').textContent = `Draf ${meta.title} & Input Revisi`;
+      document.getElementById('draft-textarea-label').innerHTML = `<i data-lucide="align-left" class="w-3.5 h-3.5 text-indigo-600"></i> Teks Draf ${meta.short} Saat Ini`;
+      document.getElementById('btn-step3-label').textContent = `2. Tulis Narasi ${meta.short} & Audit Multi-AI`;
+      document.getElementById('step3-chapter-heading').textContent = `Hasil Revisi Terpisah & Audit Penguji — ${meta.short}`;
+
+      document.getElementById('draft-textarea').value = ch.draft || '';
+      document.getElementById('revision-notes-textarea').value = ch.revisionNotes || '';
       updateWordCount();
 
-      // 2. API Status Badges & Setup Banner
+      // 3. Benang Merah Section
+      document.getElementById('benang-merah-header-title').textContent = `Ringkasan Benang Merah — ${meta.title}`;
+      document.getElementById('benang-merah-textarea').value = ch.benangMerah || '';
+      const lockBadge = document.getElementById('benang-merah-lock-badge');
+      if (ch.benangMerahLocked) {
+        lockBadge.textContent = 'Terkunci ✓';
+        lockBadge.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800';
+      } else {
+        lockBadge.textContent = 'Belum Dikunci';
+        lockBadge.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-200 text-slate-700';
+      }
+      document.getElementById('btn-lock-benang-merah-text').textContent = nextMeta
+        ? `Kunci Benang Merah & Lanjut ${nextMeta.short}`
+        : `Kunci Benang Merah Final (${meta.short})`;
+
+      renderPreviousChaptersContext();
+
+      // 4. API Status Badges & Setup Banner
       renderAIStatusBadges();
 
-      // 3. Pedoman card
+      // 5. Pedoman Card & Citation Mode
+      document.getElementById('citation-mode-select').value = state.citationMode || 'Sesuai File Pedoman';
       const pedomanBadge = document.getElementById('pedoman-badge');
-      const pedomanInfo = document.getElementById('pedoman-file-info');
       if (state.pedoman.isCustom) {
         pedomanBadge.textContent = 'Pakem Aktif';
-        pedomanBadge.className = 'px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-100 text-emerald-800';
+        pedomanBadge.className = 'px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-800';
       } else {
         pedomanBadge.textContent = 'Default Umum';
-        pedomanBadge.className = 'px-2 py-0.5 rounded-full text-[11px] font-medium bg-amber-100 text-amber-800';
+        pedomanBadge.className = 'px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-800';
       }
-      pedomanInfo.classList.remove('hidden');
       document.getElementById('pedoman-filename').textContent = state.pedoman.fileName;
       document.getElementById('pedoman-charcount').textContent = `${state.pedoman.content.length.toLocaleString('id-ID')} karakter tersimpan`;
 
-      // 4. Checklist
+      // 6. Multi-Photo Grid
+      renderMultiImageGrid();
+
+      // 7. Checklist, Versions & References
       renderChecklist();
-
-      // 5. Versions
       renderVersions();
-
-      // 6. References
       renderReferences();
 
-      // 7. Last Output (if restored from backup/reload)
-      if (state.lastOutput && state.lastOutput.narrative) {
-        renderStep3Outputs(state.lastOutput);
-      }
+      // 8. Step 3 Outputs for Active Chapter
+      renderStep3Outputs(ch.lastOutput);
 
       if (window.lucide) lucide.createIcons();
     }
@@ -936,22 +1218,133 @@
       }
 
       const badge1 = hasGemini
-        ? `<span class="px-2 py-1 rounded-lg bg-white text-indigo-700 font-semibold shadow-2xs">AI 1: Gemini ✓</span>`
-        : `<span class="px-2 py-1 rounded-lg bg-amber-100 text-amber-800 font-medium">AI 1: Belum Diatur</span>`;
+        ? `<span class="px-2 py-1 rounded-lg bg-white text-indigo-700 font-bold shadow-2xs">AI 1: Gemini ✓</span>`
+        : `<span class="px-2 py-1 rounded-lg bg-amber-100 text-amber-800 font-semibold">AI 1: Belum Diatur</span>`;
 
       const badge2 = hasGroq
-        ? `<span class="px-2 py-1 rounded-lg bg-white text-emerald-700 font-semibold shadow-2xs">AI 2: Groq ✓</span>`
+        ? `<span class="px-2 py-1 rounded-lg bg-white text-emerald-700 font-bold shadow-2xs">AI 2: Groq ✓</span>`
         : `<span class="px-2 py-1 rounded-lg bg-slate-200/70 text-slate-600">AI 2: Fallback Gemini</span>`;
 
       const badge3 = hasOR
-        ? `<span class="px-2 py-1 rounded-lg bg-white text-amber-700 font-semibold shadow-2xs">AI 3: OpenRouter ✓</span>`
+        ? `<span class="px-2 py-1 rounded-lg bg-white text-amber-700 font-bold shadow-2xs">AI 3: OpenRouter ✓</span>`
         : `<span class="px-2 py-1 rounded-lg bg-slate-200/70 text-slate-600">AI 3: Fallback Gemini</span>`;
 
       container.innerHTML = `${badge1}<span class="text-slate-400">→</span>${badge2}<span class="text-slate-400">→</span>${badge3}`;
     }
 
     // =========================================================================
-    // 3. API SETTINGS & BACKUP SYNC (HP <-> LAPTOP)
+    // 3. BENANG MERAH ANTAR-BAB LOGIC
+    // =========================================================================
+    function toggleBenangMerahBody() {
+      const body = document.getElementById('benang-merah-body');
+      body.classList.toggle('hidden');
+    }
+
+    function renderPreviousChaptersContext() {
+      const currentIdx = CHAPTER_META.findIndex(c => c.id === state.activeChapter);
+      const box = document.getElementById('previous-chapters-context-box');
+      const list = document.getElementById('previous-chapters-context-list');
+
+      const prevLocked = [];
+      for (let i = 0; i < currentIdx; i++) {
+        const meta = CHAPTER_META[i];
+        const prevCh = state.chapters[meta.id];
+        if (prevCh && prevCh.benangMerah && prevCh.benangMerah.trim()) {
+          prevLocked.push({ title: meta.title, summary: prevCh.benangMerah.trim() });
+        }
+      }
+
+      if (prevLocked.length === 0) {
+        box.classList.add('hidden');
+        return;
+      }
+
+      box.classList.remove('hidden');
+      list.innerHTML = prevLocked.map(item => `
+        <div class="p-2.5 rounded-lg bg-white border border-slate-200">
+          <p class="font-bold text-indigo-800 mb-0.5">${escapeHTML(item.title)}</p>
+          <p class="text-slate-600 leading-relaxed whitespace-pre-line">${escapeHTML(item.summary)}</p>
+        </div>
+      `).join('');
+    }
+
+    function getLockedPreviousChaptersText() {
+      const currentIdx = CHAPTER_META.findIndex(c => c.id === state.activeChapter);
+      const chunks = [];
+      for (let i = 0; i < currentIdx; i++) {
+        const meta = CHAPTER_META[i];
+        const prevCh = state.chapters[meta.id];
+        if (prevCh && prevCh.benangMerah && prevCh.benangMerah.trim()) {
+          chunks.push(`[${meta.title}]:\n${prevCh.benangMerah.trim()}`);
+        }
+      }
+      return chunks.length > 0 ? chunks.join('\n\n') : '(Belum ada ringkasan bab sebelumnya yang dikunci)';
+    }
+
+    function saveBenangMerahManual() {
+      const ch = getActiveChapter();
+      const val = document.getElementById('benang-merah-textarea').value.trim();
+      ch.benangMerah = val;
+      ch.benangMerahLocked = Boolean(val);
+      saveStateToDB();
+      renderAllUI();
+      showToast('Ringkasan Benang Merah bab ini disimpan!', 'success');
+    }
+
+    async function lockBenangMerahAndNext() {
+      const ch = getActiveChapter();
+      const currentMeta = CHAPTER_META.find(c => c.id === state.activeChapter);
+      const currentIdx = CHAPTER_META.findIndex(c => c.id === state.activeChapter);
+      const nextMeta = CHAPTER_META[currentIdx + 1];
+
+      const draftText = document.getElementById('draft-textarea').value.trim();
+      const existingSummary = document.getElementById('benang-merah-textarea').value.trim();
+
+      if (!draftText && !existingSummary) {
+        showToast(`Isi draf ${currentMeta.short} atau ringkasan poin kuncinya dulu sebelum mengunci.`, 'warning');
+        document.getElementById('benang-merah-body').classList.remove('hidden');
+        return;
+      }
+
+      if (draftText) {
+        setLoading(true, `Mengunci Benang Merah ${currentMeta.short}...`, 'AI merangkum variabel, rumusan masalah, teori & metode agar bab berikutnya tetap konsisten...');
+        try {
+          const summary = await callGeminiAPI({
+            systemPrompt: 'Anda adalah Asisten Metodologi Skripsi. Rangkum intisari/benang merah dari bab skripsi berikut dalam 4-6 poin singkat dan padat (mencakup: Topik/Variabel, Rumusan Masalah/Tujuan, Teori Utama, atau Metode Penelitian yang digunakan) agar menjadi patokan konsistensi saat menyusun bab-bab berikutnya. Gunakan bahasa Indonesia formal dan ringkas.',
+            userText: `BAB: ${currentMeta.title}\n\nISI DRAF:\n${draftText.slice(0, 18000)}`,
+            jsonMode: false
+          });
+          ch.benangMerah = summary.trim();
+        } catch (err) {
+          setLoading(false);
+          showToast(`Gagal merangkum otomatis: ${err.message}`, 'error');
+          return;
+        } finally {
+          setLoading(false);
+        }
+      } else {
+        ch.benangMerah = existingSummary;
+      }
+
+      ch.benangMerahLocked = true;
+      if (ch.status === 'Belum Mulai') ch.status = 'Selesai ✓';
+      await saveStateToDB();
+
+      if (nextMeta) {
+        state.activeChapter = nextMeta.id;
+        await saveStateToDB();
+        renderAllUI();
+        document.getElementById('benang-merah-body').classList.remove('hidden');
+        showToast(`Benang Merah ${currentMeta.short} terkunci! Sekarang lanjut ke ${nextMeta.title}.`, 'success');
+      } else {
+        renderAllUI();
+        document.getElementById('benang-merah-body').classList.remove('hidden');
+        showToast(`Benang Merah ${currentMeta.short} berhasil dikunci!`, 'success');
+      }
+    }
+
+    // =========================================================================
+    // 4. API SETTINGS & BACKUP SYNC (HP <-> LAPTOP)
     // =========================================================================
     function openSettingsModal() {
       document.getElementById('cfg-gemini-key').value = state.apiKeys.geminiKey || '';
@@ -974,15 +1367,14 @@
       state.apiKeys.groqModel = document.getElementById('cfg-groq-model').value;
       state.apiKeys.openrouterKey = document.getElementById('cfg-openrouter-key').value.trim();
       state.apiKeys.openrouterModel = document.getElementById('cfg-openrouter-model').value;
-      saveState();
+      persistAPIKeysToLocalStorage();
       renderAIStatusBadges();
       closeSettingsModal();
-      showToast('Konfigurasi API berhasil disimpan di browser!', 'success');
+      showToast('Konfigurasi API berhasil disimpan di localStorage browser!', 'success');
     }
 
-    function exportWorkspaceJSON() {
-      saveState();
-      // Exclude API keys from backup file by default for security when sharing
+    async function exportWorkspaceJSON() {
+      await saveStateToDB();
       const exportData = {
         ...state,
         apiKeys: {
@@ -1009,14 +1401,13 @@
       const file = event.target.files[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = function(e) {
+      reader.onload = async function(e) {
         try {
           const imported = JSON.parse(e.target.result);
           const currentKeys = { ...state.apiKeys };
           state = {
             ...state,
             ...imported,
-            // Preserve existing API keys on current device if imported file has blank keys
             apiKeys: {
               ...currentKeys,
               geminiModel: imported.apiKeys?.geminiModel || currentKeys.geminiModel,
@@ -1024,9 +1415,9 @@
               openrouterModel: imported.apiKeys?.openrouterModel || currentKeys.openrouterModel
             }
           };
-          saveState();
+          await saveStateToDB();
           renderAllUI();
-          showToast('Workspace berhasil dimuat dari file backup!', 'success');
+          showToast('Seluruh data Bab 1–5 & Pedoman berhasil dimuat dari backup!', 'success');
         } catch (err) {
           showToast('File backup JSON tidak valid.', 'error');
         }
@@ -1036,7 +1427,7 @@
     }
 
     // =========================================================================
-    // 4. PEDOMAN SKRIPSI, CHECKLIST & VERSION HISTORY
+    // 5. PEDOMAN SKRIPSI, PER-BAB CHECKLIST & VERSION HISTORY
     // =========================================================================
     async function handlePedomanUpload(event) {
       const file = event.target.files[0];
@@ -1047,15 +1438,14 @@
         if (!extractedText || extractedText.trim().length < 20) {
           throw new Error('Teks dalam file terlalu sedikit atau berupa gambar scan.');
         }
-        // Keep up to 45,000 chars so it fits comfortably in context windows
         state.pedoman = {
           fileName: file.name,
-          content: extractedText.slice(0, 45000),
+          content: extractedText.slice(0, 50000),
           isCustom: true
         };
-        saveState();
+        await saveStateToDB();
         renderAllUI();
-        showToast(`Pedoman "${file.name}" berhasil dikunci sebagai pakem utama!`, 'success');
+        showToast(`Pedoman "${file.name}" dikunci permanen di IndexedDB!`, 'success');
       } catch (err) {
         showToast(`Gagal membaca file pedoman: ${err.message}`, 'error');
       } finally {
@@ -1067,14 +1457,17 @@
     async function handleDraftUpload(event) {
       const file = event.target.files[0];
       if (!file) return;
-      setLoading(true, 'Memuat Draf Skripsi...', `Membaca isi ${file.name}`);
+      const ch = getActiveChapter();
+      const meta = CHAPTER_META.find(c => c.id === state.activeChapter);
+      setLoading(true, `Memuat Draf ${meta.short}...`, `Membaca isi ${file.name}`);
       try {
         const text = await extractTextFromFile(file);
         document.getElementById('draft-textarea').value = text;
-        state.currentDraft = text;
+        ch.draft = text;
+        if (ch.status === 'Belum Mulai') ch.status = 'Dalam Revisi';
         saveCurrentDraftVersion(`Import: ${file.name}`);
-        updateWordCount();
-        showToast(`Draf "${file.name}" berhasil dimuat!`, 'success');
+        renderAllUI();
+        showToast(`Draf "${file.name}" dimuat ke ${meta.short}!`, 'success');
       } catch (err) {
         showToast(`Gagal membaca file draf: ${err.message}`, 'error');
       } finally {
@@ -1095,12 +1488,11 @@
         const arrayBuffer = await file.arrayBuffer();
         const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
         let fullText = '';
-        const maxPages = Math.min(pdf.numPages, 60); // Limit to first 60 pages for speed
+        const maxPages = Math.min(pdf.numPages, 65);
         for (let i = 1; i <= maxPages; i++) {
           const page = await pdf.getPage(i);
           const content = await page.getTextContent();
-          const strings = content.items.map(item => item.str);
-          fullText += strings.join(' ') + '\n\n';
+          fullText += content.items.map(item => item.str).join(' ') + '\n\n';
         }
         return fullText;
       }
@@ -1117,7 +1509,7 @@
       document.getElementById('pedoman-modal').classList.add('hidden');
     }
 
-    function savePedomanManual() {
+    async function savePedomanManual() {
       const name = document.getElementById('modal-pedoman-name').value.trim() || 'Pedoman_Custom.txt';
       const text = document.getElementById('modal-pedoman-text').value.trim();
       if (!text) {
@@ -1125,28 +1517,29 @@
         return;
       }
       state.pedoman = { fileName: name, content: text, isCustom: true };
-      saveState();
+      await saveStateToDB();
       renderAllUI();
       closePedomanModal();
       showToast('Pakem pedoman skripsi diperbarui!', 'success');
     }
 
-    // Checklist Logic
+    // Checklist Logic (Per-Bab)
     function renderChecklist() {
+      const ch = getActiveChapter();
       const container = document.getElementById('checklist-container');
-      const total = state.checklist.length;
-      const done = state.checklist.filter(item => item.done).length;
+      const total = ch.checklist.length;
+      const done = ch.checklist.filter(item => item.done).length;
       const pct = total > 0 ? Math.round((done / total) * 100) : 0;
 
       document.getElementById('checklist-progress-text').textContent = `${done}/${total} Selesai`;
       document.getElementById('checklist-progress-bar').style.width = `${pct}%`;
 
       if (total === 0) {
-        container.innerHTML = `<p class="text-xs text-slate-400 italic py-2 text-center">Belum ada poin revisi. Masukkan catatan/foto/VN lalu klik Bedah Revisi.</p>`;
+        container.innerHTML = `<p class="text-xs text-slate-400 italic py-2 text-center">Belum ada poin revisi untuk bab ini.</p>`;
         return;
       }
 
-      container.innerHTML = state.checklist.map(item => `
+      container.innerHTML = ch.checklist.map(item => `
         <div class="flex items-start gap-2 p-2.5 rounded-xl bg-white border ${item.done ? 'border-emerald-200 bg-emerald-50/40' : 'border-slate-200'} group">
           <input type="checkbox" ${item.done ? 'checked' : ''} onchange="toggleChecklistItem('${item.id}')" class="mt-0.5 rounded text-emerald-600 focus:ring-emerald-500 cursor-pointer" />
           <span class="flex-1 text-xs leading-snug ${item.done ? 'line-through text-slate-400' : 'text-slate-700'}">${escapeHTML(item.text)}</span>
@@ -1159,76 +1552,81 @@
     }
 
     function addChecklistItem(textOverride = null) {
+      const ch = getActiveChapter();
       const input = document.getElementById('new-checklist-input');
       const text = (textOverride !== null ? textOverride : input.value).trim();
       if (!text) return;
-      state.checklist.unshift({
+      ch.checklist.unshift({
         id: 'chk_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
         text,
         done: false
       });
       if (textOverride === null) input.value = '';
-      saveState();
+      saveStateToDB();
       renderChecklist();
     }
 
     function toggleChecklistItem(id) {
-      const item = state.checklist.find(i => i.id === id);
+      const ch = getActiveChapter();
+      const item = ch.checklist.find(i => i.id === id);
       if (item) {
         item.done = !item.done;
-        saveState();
+        saveStateToDB();
         renderChecklist();
       }
     }
 
     function deleteChecklistItem(id) {
-      state.checklist = state.checklist.filter(i => i.id !== id);
-      saveState();
+      const ch = getActiveChapter();
+      ch.checklist = ch.checklist.filter(i => i.id !== id);
+      saveStateToDB();
       renderChecklist();
     }
 
     function clearCompletedChecklist() {
-      state.checklist = state.checklist.filter(i => !i.done);
-      saveState();
+      const ch = getActiveChapter();
+      ch.checklist = ch.checklist.filter(i => !i.done);
+      saveStateToDB();
       renderChecklist();
     }
 
-    // Version History Logic
+    // Version History Logic (Per-Bab)
     function saveCurrentDraftVersion(note = 'Revisi') {
+      const ch = getActiveChapter();
       const content = document.getElementById('draft-textarea').value.trim();
       if (!content) {
-        showToast('Draf masih kosong, tidak ada yang disimpan.', 'warning');
+        showToast('Draf bab ini masih kosong.', 'warning');
         return;
       }
-      const versionNumber = state.versions.length + 1;
+      const versionNumber = ch.versions.length + 1;
       const now = new Date();
       const timeStr = now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) + ', ' + now.toLocaleDateString('id-ID', { day: 'numeric', month: 'short' });
-      state.versions.unshift({
+      ch.versions.unshift({
         id: 'ver_' + Date.now(),
         label: `V${versionNumber} — ${note}`,
         timestamp: timeStr,
         content
       });
-      // Keep max 15 versions in localStorage
-      if (state.versions.length > 15) state.versions.pop();
-      saveState();
+      if (ch.versions.length > 20) ch.versions.pop();
+      saveStateToDB();
       renderVersions();
       showToast(`Tersimpan sebagai V${versionNumber}!`, 'success');
     }
 
     function renderVersions() {
+      const ch = getActiveChapter();
       const container = document.getElementById('versions-container');
-      if (state.versions.length === 0) {
-        container.innerHTML = `<p class="text-xs text-slate-400 italic py-2 text-center">Belum ada riwayat versi tersimpan.</p>`;
+      if (ch.versions.length === 0) {
+        container.innerHTML = `<p class="text-xs text-slate-400 italic py-2 text-center">Belum ada riwayat versi pada bab ini.</p>`;
         return;
       }
-      container.innerHTML = state.versions.map(v => `
+      container.innerHTML = ch.versions.map(v => `
         <div class="p-2.5 rounded-xl bg-white border border-slate-200 flex items-center justify-between gap-2">
           <div class="min-w-0">
-            <p class="text-xs font-semibold text-slate-800 truncate">${escapeHTML(v.label)}</p>
+            <p class="text-xs font-bold text-slate-800 truncate">${escapeHTML(v.label)}</p>
             <p class="text-[11px] text-slate-400">${escapeHTML(v.timestamp)} • ${v.content.split(/\s+/).length} kata</p>
           </div>
-          <button onclick="loadDraftVersion('${v.id}')" class="shrink-0 px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-100 text-slate-700 hover:text-indigo-700 text-[11px] font-semibold transition">
+          <button onclick="loadDraftVersion('${v.id}')" class="shrink-0 px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-100 text-slate-700 hover:text-indigo-700 text-[11px] font-bold transition">
             Muat
           </button>
         </div>
@@ -1236,41 +1634,149 @@
     }
 
     function loadDraftVersion(id) {
-      const ver = state.versions.find(v => v.id === id);
+      const ch = getActiveChapter();
+      const ver = ch.versions.find(v => v.id === id);
       if (!ver) return;
       document.getElementById('draft-textarea').value = ver.content;
-      state.currentDraft = ver.content;
-      saveState();
+      ch.draft = ver.content;
+      saveStateToDB();
       updateWordCount();
       showToast(`Memuat ${ver.label}`, 'info');
     }
 
     // =========================================================================
-    // 5. MULTIMODAL INPUTS (IMAGE & VOICE NOTE)
+    // 6. MULTI-FOTO INPUT (MULTIPLE FILES, DRAG-DROP, CTRL+V PASTE) & VOICE NOTE
     // =========================================================================
-    function handleRevisionImage(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function(e) {
-        const dataUrl = e.target.result;
-        const base64 = dataUrl.split(',')[1];
-        revisionImage = { base64, mimeType: file.type || 'image/jpeg' };
-        document.getElementById('revision-image-preview').src = dataUrl;
-        document.getElementById('image-preview-box').classList.remove('hidden');
-        document.getElementById('image-empty-hint').classList.add('hidden');
-        showToast('Foto coretan siap dibaca oleh AI 1!', 'success');
-      };
-      reader.readAsDataURL(file);
+    function addImageFilesToQueue(fileList) {
+      const files = Array.from(fileList).filter(f => f.type && f.type.startsWith('image/'));
+      if (files.length === 0) return;
+
+      let loadedCount = 0;
+      files.forEach(file => {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          const dataUrl = e.target.result;
+          const base64 = dataUrl.split(',')[1];
+          revisionImages.push({
+            id: 'img_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+            name: file.name || `Foto_${revisionImages.length + 1}.jpg`,
+            dataUrl,
+            base64,
+            mimeType: file.type || 'image/jpeg'
+          });
+          loadedCount++;
+          if (loadedCount === files.length) {
+            renderMultiImageGrid();
+            showToast(`${files.length} foto ditambahkan (Total: ${revisionImages.length} foto siap dibaca AI)!`, 'success');
+          }
+        };
+        reader.readAsDataURL(file);
+      });
     }
 
-    function removeRevisionImage() {
-      revisionImage = null;
-      document.getElementById('revision-image-input').value = '';
-      document.getElementById('image-preview-box').classList.add('hidden');
-      document.getElementById('image-empty-hint').classList.remove('hidden');
+    function handleMultipleRevisionImages(event) {
+      addImageFilesToQueue(event.target.files);
+      event.target.value = '';
     }
 
+    function removeSingleRevisionImage(id) {
+      revisionImages = revisionImages.filter(img => img.id !== id);
+      renderMultiImageGrid();
+    }
+
+    function clearAllRevisionImages() {
+      revisionImages = [];
+      renderMultiImageGrid();
+      showToast('Semua foto coretan dihapus.', 'info');
+    }
+
+    function openPhotoLightbox(index) {
+      const img = revisionImages[index];
+      if (!img) return;
+      document.getElementById('lightbox-caption').textContent = `Foto ${index + 1} — ${img.name}`;
+      document.getElementById('lightbox-img').src = img.dataUrl;
+      document.getElementById('photo-lightbox-modal').classList.remove('hidden');
+    }
+
+    function closePhotoLightbox() {
+      document.getElementById('photo-lightbox-modal').classList.add('hidden');
+    }
+
+    function renderMultiImageGrid() {
+      const grid = document.getElementById('multi-image-grid');
+      const hint = document.getElementById('image-empty-hint');
+      const badge = document.getElementById('photo-count-badge');
+      const clearBtn = document.getElementById('clear-all-photos-btn');
+
+      badge.textContent = revisionImages.length;
+
+      if (revisionImages.length === 0) {
+        grid.classList.add('hidden');
+        grid.classList.remove('grid');
+        clearBtn.classList.add('hidden');
+        hint.classList.remove('hidden');
+        return;
+      }
+
+      hint.classList.add('hidden');
+      clearBtn.classList.remove('hidden');
+      grid.classList.remove('hidden');
+      grid.classList.add('grid');
+
+      grid.innerHTML = revisionImages.map((img, idx) => `
+        <div class="relative group rounded-xl overflow-hidden border border-slate-300 bg-white aspect-square shadow-2xs">
+          <img src="${img.dataUrl}" alt="Foto ${idx + 1}" onclick="openPhotoLightbox(${idx})" class="w-full h-full object-cover cursor-zoom-in group-hover:scale-105 transition" />
+          <span class="absolute bottom-1 left-1 px-1.5 py-0.5 rounded bg-slate-900/75 text-white text-[10px] font-bold">
+            Foto ${idx + 1}
+          </span>
+          <button onclick="removeSingleRevisionImage('${img.id}')" title="Hapus Foto ${idx + 1}" class="absolute top-1 right-1 w-5 h-5 rounded-full bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold flex items-center justify-center shadow">
+            ×
+          </button>
+        </div>
+      `).join('');
+    }
+
+    // Setup Drag-and-Drop & Ctrl+V Paste for Multiple Photos
+    function setupMultiPhotoEvents() {
+      const dropzone = document.getElementById('multi-photo-dropzone');
+      ['dragenter', 'dragover'].forEach(evtName => {
+        dropzone.addEventListener(evtName, (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          dropzone.classList.add('border-indigo-500', 'bg-indigo-50/60');
+        });
+      });
+      ['dragleave', 'drop'].forEach(evtName => {
+        dropzone.addEventListener(evtName, (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          dropzone.classList.remove('border-indigo-500', 'bg-indigo-50/60');
+        });
+      });
+      dropzone.addEventListener('drop', (e) => {
+        if (e.dataTransfer?.files?.length) {
+          addImageFilesToQueue(e.dataTransfer.files);
+        }
+      });
+
+      // Clipboard Paste (Ctrl+V) support anywhere on page
+      window.addEventListener('paste', (e) => {
+        const items = e.clipboardData?.items;
+        if (!items) return;
+        const pastedImages = [];
+        for (let i = 0; i < items.length; i++) {
+          if (items[i].type.startsWith('image/')) {
+            const file = items[i].getAsFile();
+            if (file) pastedImages.push(file);
+          }
+        }
+        if (pastedImages.length > 0) {
+          addImageFilesToQueue(pastedImages);
+        }
+      });
+    }
+
+    // Voice Note Recorder & Uploader
     async function toggleVoiceRecording() {
       const btn = document.getElementById('record-vn-btn');
       const btnText = document.getElementById('record-btn-text');
@@ -1292,22 +1798,15 @@
         audioChunks = [];
         mediaRecorder = new MediaRecorder(stream);
 
-        mediaRecorder.ondataavailable = e => {
-          if (e.data.size > 0) audioChunks.push(e.data);
-        };
-
+        mediaRecorder.ondataavailable = e => { if (e.data.size > 0) audioChunks.push(e.data); };
         mediaRecorder.onstop = () => {
           const mimeType = mediaRecorder.mimeType || 'audio/webm';
           const blob = new Blob(audioChunks, { type: mimeType });
           const reader = new FileReader();
           reader.onloadend = () => {
             const dataUrl = reader.result;
-            revisionAudio = {
-              base64: dataUrl.split(',')[1],
-              mimeType: mimeType.split(';')[0]
-            };
-            const player = document.getElementById('vn-audio-player');
-            player.src = dataUrl;
+            revisionAudio = { base64: dataUrl.split(',')[1], mimeType: mimeType.split(';')[0] };
+            document.getElementById('vn-audio-player').src = dataUrl;
             document.getElementById('audio-preview-box').classList.remove('hidden');
             document.getElementById('audio-empty-hint').classList.add('hidden');
             showToast('Rekaman suara tersimpan & siap ditranskrip AI!', 'success');
@@ -1342,12 +1841,8 @@
       const reader = new FileReader();
       reader.onload = function(e) {
         const dataUrl = e.target.result;
-        revisionAudio = {
-          base64: dataUrl.split(',')[1],
-          mimeType: file.type || 'audio/ogg'
-        };
-        const player = document.getElementById('vn-audio-player');
-        player.src = dataUrl;
+        revisionAudio = { base64: dataUrl.split(',')[1], mimeType: file.type || 'audio/ogg' };
+        document.getElementById('vn-audio-player').src = dataUrl;
         document.getElementById('audio-preview-box').classList.remove('hidden');
         document.getElementById('audio-empty-hint').classList.add('hidden');
         showToast(`File audio "${file.name}" siap diproses!`, 'success');
@@ -1363,9 +1858,9 @@
     }
 
     // =========================================================================
-    // 6. MULTI-AI ENGINE ROUTERS (Gemini, Groq, OpenRouter + Smart Fallback)
+    // 7. MULTI-AI ENGINE ROUTERS (Gemini Multi-Image, Groq, OpenRouter + Fallback)
     // =========================================================================
-    async function callGeminiAPI({ systemPrompt, userText, imageObj = null, audioObj = null, jsonMode = false }) {
+    async function callGeminiAPI({ systemPrompt, userText, imageList = [], audioObj = null, jsonMode = false }) {
       const apiKey = state.apiKeys.geminiKey.trim();
       if (!apiKey) {
         throw new Error('API Key Google AI Studio (Gemini) belum diisi. Klik tombol "API Keys" di kanan atas.');
@@ -1374,8 +1869,11 @@
       const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
 
       const parts = [{ text: userText }];
-      if (imageObj) {
-        parts.push({ inline_data: { mime_type: imageObj.mimeType, data: imageObj.base64 } });
+      if (Array.isArray(imageList) && imageList.length > 0) {
+        imageList.forEach((img, idx) => {
+          parts.push({ text: `[Lampiran Foto ${idx + 1}: ${img.name || 'Halaman'}]` });
+          parts.push({ inline_data: { mime_type: img.mimeType, data: img.base64 } });
+        });
       }
       if (audioObj) {
         parts.push({ inline_data: { mime_type: audioObj.mimeType, data: audioObj.base64 } });
@@ -1427,7 +1925,6 @@
       return data.choices?.[0]?.message?.content || '';
     }
 
-    // AI 2 Router: Uses Groq if key provided, otherwise smart fallback to Gemini
     async function callWriterAI(systemPrompt, userText) {
       const groqKey = state.apiKeys.groqKey.trim();
       if (groqKey) {
@@ -1447,7 +1944,6 @@
       return await callGeminiAPI({ systemPrompt, userText, jsonMode: true });
     }
 
-    // AI 3 Router: Uses OpenRouter (:free) if key provided, otherwise smart fallback to Gemini
     async function callAuditorAI(systemPrompt, userText) {
       const orKey = state.apiKeys.openrouterKey.trim();
       if (orKey) {
@@ -1476,9 +1972,7 @@
         return JSON.parse(rawText);
       } catch (_) {
         const match = rawText.match(/```(?:json)?\s*([\s\S]*?)```/);
-        if (match) {
-          return JSON.parse(match[1].trim());
-        }
+        if (match) return JSON.parse(match[1].trim());
         const firstBrace = rawText.indexOf('{');
         const lastBrace = rawText.lastIndexOf('}');
         if (firstBrace !== -1 && lastBrace !== -1) {
@@ -1489,34 +1983,47 @@
     }
 
     // =========================================================================
-    // 7. STEP 1 EXECUTION: MULTIMODAL ANALYSIS -> CHECKLIST & SEARCH QUERIES
+    // 8. STEP 1 EXECUTION: MULTI-PHOTO + VN ANALYSIS -> CHECKLIST & SEARCH QUERIES
     // =========================================================================
     async function runStep1AnalyzeAndSearch() {
+      const ch = getActiveChapter();
+      const meta = CHAPTER_META.find(c => c.id === state.activeChapter);
       const draft = document.getElementById('draft-textarea').value.trim();
       const notes = document.getElementById('revision-notes-textarea').value.trim();
 
-      if (!draft && !notes && !revisionImage && !revisionAudio) {
-        showToast('Masukkan draf skripsi atau minimal catatan revisi / foto / voice note dulu.', 'warning');
+      if (!draft && !notes && revisionImages.length === 0 && !revisionAudio) {
+        showToast('Masukkan draf bab ini atau minimal catatan revisi / foto / voice note dulu.', 'warning');
         return;
       }
 
-      // Save initial version if none exists yet
-      if (draft && state.versions.length === 0) {
+      if (draft && ch.versions.length === 0) {
         saveCurrentDraftVersion('Draf Awal');
       }
+      if (ch.status === 'Belum Mulai') {
+        ch.status = 'Dalam Revisi';
+        renderChapterTabs();
+        document.getElementById('active-chapter-status-select').value = 'Dalam Revisi';
+      }
 
-      setLoading(true, 'AI 1 Membedah Revisi...', 'Membaca coretan foto, mentranskrip voice note, dan menyusun kata kunci jurnal...');
+      setLoading(
+        true,
+        `AI 1 Membedah Revisi ${meta.short}...`,
+        `Membaca ${revisionImages.length} foto coretan, transkrip voice note, dan menyusun kata kunci referensi...`
+      );
+
+      const prevContext = getLockedPreviousChaptersText();
 
       const systemPrompt = `Anda adalah Asisten Akademik Ahli (AI 1: Ekstraktor & Perencana Revisi Skripsi).
+Mahasiswa sedang mengerjakan ${meta.title}.
 Tugas Anda:
-1. Transkripsikan seluruh isi voice note dosen (jika ada) dan baca seluruh tulisan tangan/coretan pada foto (jika ada).
-2. Gabungkan dengan catatan teks dosen, lalu bandingkan dengan Draf Skripsi dan Pedoman Skripsi.
-3. Pecah semua instruksi revisi menjadi daftar tugas konkret (checklist) yang jelas.
-4. Buat 3 hingga 4 kata kunci pencarian akademik (dalam Bahasa Indonesia atau Inggris yang efektif untuk Crossref/OpenAlex/Google Books) guna mencari referensi pendukung yang dibutuhkan.
+1. Transkripsikan seluruh isi voice note dosen (jika ada) dan baca seluruh tulisan tangan/coretan pada SEMUA foto lampiran (Foto 1, Foto 2, dst. secara berurutan).
+2. Gabungkan dengan catatan teks dosen, bandingkan dengan Draf ${meta.short}, Pedoman Skripsi, dan Benang Merah Bab Sebelumnya.
+3. Pecah semua instruksi revisi menjadi daftar tugas konkret (checklist) khusus untuk ${meta.short}.
+4. Buat 3 hingga 4 kata kunci pencarian akademik (Bahasa Indonesia atau Inggris yang efektif untuk Crossref/OpenAlex/Google Books) guna mencari referensi pendukung.
 
 WAJIB keluarkan output HANYA dalam format JSON valid berikut:
 {
-  "ringkasan_bedah": "Transkrip ringkas VN/Foto dan analisis gap draf dalam 1-2 paragraf jelas.",
+  "ringkasan_bedah": "Transkrip ringkas VN & seluruh foto coretan (sebutkan temuan per foto jika ada banyak foto) serta analisis gap draf.",
   "poin_checklist": [
     "Poin revisi 1 yang konkret",
     "Poin revisi 2 yang konkret"
@@ -1528,37 +2035,39 @@ WAJIB keluarkan output HANYA dalam format JSON valid berikut:
   ]
 }`;
 
-      const userPrompt = `PEDOMAN SKRIPSI (RINGKASAN PAKEM):
+      const userPrompt = `BAB AKTIF: ${meta.title}
+
+BENANG MERAH BAB SEBELUMNYA (WAJIB KONSISTEN):
+${prevContext}
+
+PEDOMAN SKRIPSI (RINGKASAN PAKEM):
 ${state.pedoman.content.slice(0, 12000)}
 
-DRAF SKRIPSI SAAT INI:
+DRAF ${meta.short.toUpperCase()} SAAT INI:
 ${draft || '(Belum ada teks draf)'}
 
 CATATAN REVISI TEKS DOSEN:
-${notes || '(Lihat lampiran foto/voice note)'}`;
+${notes || '(Lihat lampiran multi-foto / voice note)'}`;
 
       try {
         const rawResponse = await callGeminiAPI({
           systemPrompt,
           userText: userPrompt,
-          imageObj: revisionImage,
+          imageList: revisionImages,
           audioObj: revisionAudio,
           jsonMode: true
         });
 
         const parsed = safeParseJSON(rawResponse);
 
-        // Display Step 1 analysis box
         const resultBox = document.getElementById('step1-analysis-result');
         document.getElementById('step1-analysis-text').textContent = parsed.ringkasan_bedah || 'Analisis selesai.';
         resultBox.classList.remove('hidden');
 
-        // Populate Sidebar Checklist
         if (Array.isArray(parsed.poin_checklist)) {
           parsed.poin_checklist.reverse().forEach(point => addChecklistItem(point));
         }
 
-        // Populate Suggested Queries & Trigger Auto Search
         const queries = Array.isArray(parsed.kata_kunci_referensi) ? parsed.kata_kunci_referensi : [];
         if (queries.length > 0) {
           const qContainer = document.getElementById('suggested-queries-container');
@@ -1566,7 +2075,7 @@ ${notes || '(Lihat lampiran foto/voice note)'}`;
           qContainer.classList.remove('hidden');
           qContainer.classList.add('flex');
           qList.innerHTML = queries.map(q => `
-            <button onclick="triggerQuickQuery('${escapeHTML(q).replace(/'/g, "\\'")}')" class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-medium transition">
+            <button onclick="triggerQuickQuery('${escapeHTML(q).replace(/'/g, "\\'")}')" class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-semibold transition">
               🔍 ${escapeHTML(q)}
             </button>
           `).join('');
@@ -1575,7 +2084,8 @@ ${notes || '(Lihat lampiran foto/voice note)'}`;
           await searchAcademicSources(queries[0]);
         }
 
-        showToast('Bedah revisi & pencarian referensi selesai!', 'success');
+        await saveStateToDB();
+        showToast(`Bedah revisi ${meta.short} & pencarian referensi selesai!`, 'success');
       } catch (err) {
         showToast(`Error AI 1: ${err.message}`, 'error');
       } finally {
@@ -1589,7 +2099,7 @@ ${notes || '(Lihat lampiran foto/voice note)'}`;
     }
 
     // =========================================================================
-    // 8. STEP 2: REAL ACADEMIC JOURNAL & BOOK SEARCH (Crossref, OpenAlex, Google Books)
+    // 9. STEP 2: REAL ACADEMIC JOURNAL & BOOK SEARCH + LOCAL PDF / BOOK PHOTO
     // =========================================================================
     async function searchAcademicSources(queryOverride = null) {
       const query = (queryOverride !== null ? queryOverride : document.getElementById('ref-search-input').value).trim();
@@ -1610,12 +2120,10 @@ ${notes || '(Lihat lampiran foto/voice note)'}`;
       if (window.lucide) lucide.createIcons();
       statusEl.textContent = 'Menarik data dari Crossref, OpenAlex & Google Books...';
 
-      // Keep user's previously checked references so they aren't lost
       const keptSelected = state.references.filter(r => r.selected);
 
       try {
         const tasks = [];
-
         if (typeFilter === 'all' || typeFilter === 'journal') {
           tasks.push(fetchCrossref(query, minYear));
           tasks.push(fetchOpenAlex(query, minYear));
@@ -1630,7 +2138,6 @@ ${notes || '(Lihat lampiran foto/voice note)'}`;
         resultsNested.forEach(res => {
           if (res.status === 'fulfilled' && Array.isArray(res.value)) {
             res.value.forEach(item => {
-              // Deduplicate by normalized title
               const normTitle = item.title.toLowerCase().slice(0, 45);
               if (!combined.some(existing => existing.title.toLowerCase().slice(0, 45) === normTitle)) {
                 combined.push(item);
@@ -1640,7 +2147,7 @@ ${notes || '(Lihat lampiran foto/voice note)'}`;
         });
 
         state.references = combined;
-        saveState();
+        await saveStateToDB();
         renderReferences();
         statusEl.textContent = `Ditemukan ${combined.length} referensi terverifikasi`;
       } catch (err) {
@@ -1659,8 +2166,7 @@ ${notes || '(Lihat lampiran foto/voice note)'}`;
       const res = await fetch(url);
       if (!res.ok) return [];
       const data = await res.json();
-      const items = data.message?.items || [];
-      return items.map((item, idx) => {
+      return (data.message?.items || []).map((item, idx) => {
         const title = Array.isArray(item.title) ? item.title[0] : (item.title || 'Tanpa Judul');
         const authors = Array.isArray(item.author)
           ? item.author.slice(0, 3).map(a => `${a.family || ''}${a.given ? ', ' + a.given[0] + '.' : ''}`).join('; ')
@@ -1689,14 +2195,12 @@ ${notes || '(Lihat lampiran foto/voice note)'}`;
       const res = await fetch(url);
       if (!res.ok) return [];
       const data = await res.json();
-      const results = data.results || [];
-      return results.map((w, idx) => {
+      return (data.results || []).map((w, idx) => {
         const authors = Array.isArray(w.authorships)
           ? w.authorships.slice(0, 3).map(a => a.author?.display_name).filter(Boolean).join('; ')
           : 'Penulis Tidak Tercantum';
         const venue = w.primary_location?.source?.display_name || 'OpenAlex Repository';
         const doiClean = w.doi ? w.doi.replace('https://doi.org/', '') : '';
-        // Reconstruct abstract from OpenAlex inverted index if available
         let snippet = 'Publikasi akademik terindeks OpenAlex.';
         if (w.abstract_inverted_index) {
           const words = [];
@@ -1725,8 +2229,7 @@ ${notes || '(Lihat lampiran foto/voice note)'}`;
       const res = await fetch(url);
       if (!res.ok) return [];
       const data = await res.json();
-      const items = data.items || [];
-      return items
+      return (data.items || [])
         .map((b, idx) => {
           const info = b.volumeInfo || {};
           const yearStr = (info.publishedDate || '').slice(0, 4);
@@ -1757,7 +2260,7 @@ ${notes || '(Lihat lampiran foto/voice note)'}`;
         grid.innerHTML = `
           <div class="col-span-full py-10 text-center border-2 border-dashed border-slate-200 rounded-2xl">
             <i data-lucide="library" class="w-8 h-8 text-slate-300 mx-auto mb-2"></i>
-            <p class="text-sm font-medium text-slate-600">Belum ada hasil pencarian referensi</p>
+            <p class="text-sm font-semibold text-slate-600">Belum ada hasil pencarian referensi</p>
             <p class="text-xs text-slate-400 mt-1">Klik "1. Bedah Revisi & Cari Referensi" di atas atau ketik kata kunci topik skripsimu.</p>
           </div>`;
         if (window.lucide) lucide.createIcons();
@@ -1782,22 +2285,22 @@ ${notes || '(Lihat lampiran foto/voice note)'}`;
                 <span class="text-[11px] font-mono text-slate-400 truncate max-w-[140px]">${escapeHTML(ref.doiOrIsbn)}</span>
               </div>
               <h4 class="font-bold text-xs sm:text-sm text-slate-900 leading-snug mb-1">${escapeHTML(ref.title)}</h4>
-              <p class="text-[11px] font-medium text-indigo-700 mb-1.5">${escapeHTML(ref.authors)} — <span class="text-slate-600 italic">${escapeHTML(ref.venue)}</span></p>
+              <p class="text-[11px] font-semibold text-indigo-700 mb-1.5">${escapeHTML(ref.authors)} — <span class="text-slate-600 italic font-normal">${escapeHTML(ref.venue)}</span></p>
               <p class="text-xs text-slate-600 line-clamp-3 leading-relaxed">${escapeHTML(ref.snippet)}</p>
             </div>
 
             <div class="pt-2.5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2" onclick="event.stopPropagation()">
               <div class="flex items-center gap-1.5">
                 ${!isBook ? `
-                  <a href="${sintaSearchUrl}" target="_blank" rel="noopener" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-indigo-100 text-slate-700 hover:text-indigo-700 text-[11px] font-semibold transition">
+                  <a href="${sintaSearchUrl}" target="_blank" rel="noopener" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-indigo-100 text-slate-700 hover:text-indigo-700 text-[11px] font-bold transition">
                     Cek SINTA ↗
                   </a>
-                  <a href="${garudaSearchUrl}" target="_blank" rel="noopener" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-indigo-100 text-slate-700 hover:text-indigo-700 text-[11px] font-semibold transition">
+                  <a href="${garudaSearchUrl}" target="_blank" rel="noopener" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-indigo-100 text-slate-700 hover:text-indigo-700 text-[11px] font-bold transition">
                     Garuda ↗
                   </a>
                 ` : ''}
               </div>
-              <a href="${ref.url}" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-[11px] font-semibold transition">
+              <a href="${ref.url}" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-[11px] font-bold transition">
                 Buka Sumber Asli ↗
               </a>
             </div>
@@ -1811,33 +2314,35 @@ ${notes || '(Lihat lampiran foto/voice note)'}`;
       const ref = state.references.find(r => r.id === id);
       if (ref) {
         ref.selected = !ref.selected;
-        saveState();
+        saveStateToDB();
         renderReferences();
       }
     }
 
-    // Manual Source & Physical Book Photo OCR
     function toggleManualSourceForm() {
       document.getElementById('manual-source-panel').classList.toggle('hidden');
     }
 
     async function extractBookMetadataFromPhoto(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-      setLoading(true, 'Membaca Info Buku Fisik...', 'AI 1 mengekstrak nama penulis, tahun terbit, penerbit, dan ISBN dari foto...');
+      const files = Array.from(event.target.files || []);
+      if (files.length === 0) return;
+      setLoading(true, 'Membaca Info Buku Fisik...', `AI 1 mengekstrak metadata & halaman kutipan dari ${files.length} foto buku...`);
       try {
-        const dataUrl = await new Promise((resolve, reject) => {
-          const r = new FileReader();
-          r.onload = () => resolve(r.result);
-          r.onerror = reject;
-          r.readAsDataURL(file);
-        });
-        const imgObj = { base64: dataUrl.split(',')[1], mimeType: file.type || 'image/jpeg' };
+        const imgList = [];
+        for (const file of files) {
+          const dataUrl = await new Promise((resolve, reject) => {
+            const r = new FileReader();
+            r.onload = () => resolve(r.result);
+            r.onerror = reject;
+            r.readAsDataURL(file);
+          });
+          imgList.push({ name: file.name, base64: dataUrl.split(',')[1], mimeType: file.type || 'image/jpeg' });
+        }
 
         const raw = await callGeminiAPI({
-          systemPrompt: 'Ekstrak metadata bibliografi dari foto halaman balik judul / sampul buku atau halaman kutipan ini. Kembalikan HANYA JSON: {"authors": "", "year": "", "title": "", "publisher": "", "page_or_isbn": "", "quote_summary": ""}',
-          userText: 'Baca metadata buku dan intisari halaman di foto ini untuk daftar pustaka skripsi.',
-          imageObj: imgObj,
+          systemPrompt: 'Ekstrak metadata bibliografi dari foto halaman balik judul / sampul buku dan halaman kutipan ini. Kembalikan HANYA JSON: {"authors": "", "year": "", "title": "", "publisher": "", "page_or_isbn": "", "quote_summary": ""}',
+          userText: 'Baca metadata buku (penulis, tahun, judul, penerbit, kota, ISBN, nomor halaman) dan intisari kutipan di foto-foto ini.',
+          imageList: imgList,
           jsonMode: true
         });
         const info = safeParseJSON(raw);
@@ -1856,7 +2361,34 @@ ${notes || '(Lihat lampiran foto/voice note)'}`;
       }
     }
 
-    function addManualReference() {
+    async function extractReferenceFromPDF(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      setLoading(true, 'Membaca PDF Referensi...', `Mengekstrak metadata & temuan utama dari ${file.name}...`);
+      try {
+        const rawText = await extractTextFromFile(file);
+        const raw = await callGeminiAPI({
+          systemPrompt: 'Ekstrak metadata artikel/buku PDF ini untuk daftar pustaka skripsi. Kembalikan HANYA JSON: {"authors": "", "year": "", "title": "", "publisher": "Nama Jurnal/Penerbit", "page_or_isbn": "DOI atau Halaman", "quote_summary": "Ringkasan temuan utama 2-3 kalimat"}',
+          userText: rawText.slice(0, 12000),
+          jsonMode: true
+        });
+        const info = safeParseJSON(raw);
+        document.getElementById('man-authors').value = info.authors || '';
+        document.getElementById('man-year').value = info.year || '';
+        document.getElementById('man-title').value = info.title || file.name;
+        document.getElementById('man-publisher').value = info.publisher || '';
+        document.getElementById('man-page').value = info.page_or_isbn || '';
+        document.getElementById('man-quote').value = info.quote_summary || '';
+        showToast('Metadata PDF berhasil diekstrak! Periksa lalu klik Simpan.', 'success');
+      } catch (err) {
+        showToast(`Gagal membaca PDF referensi: ${err.message}`, 'error');
+      } finally {
+        setLoading(false);
+        event.target.value = '';
+      }
+    }
+
+    async function addManualReference() {
       const authors = document.getElementById('man-authors').value.trim();
       const year = document.getElementById('man-year').value.trim() || 'n.d.';
       const title = document.getElementById('man-title').value.trim();
@@ -1886,43 +2418,51 @@ ${notes || '(Lihat lampiran foto/voice note)'}`;
         document.getElementById(id).value = '';
       });
       toggleManualSourceForm();
-      saveState();
+      await saveStateToDB();
       renderReferences();
       showToast('Sumber manual ditambahkan & otomatis dicentang!', 'success');
     }
 
     // =========================================================================
-    // 9. STEP 3: MULTI-AI WRITING (AI 2) & AUDIT/EXAMINER (AI 3)
+    // 10. STEP 3: MULTI-AI WRITING (AI 2) & AUDIT/EXAMINER (AI 3) PER-BAB
     // =========================================================================
     async function runStep3WriteAndAudit() {
+      const ch = getActiveChapter();
+      const meta = CHAPTER_META.find(c => c.id === state.activeChapter);
       const draft = document.getElementById('draft-textarea').value.trim();
       const notes = document.getElementById('revision-notes-textarea').value.trim();
       const selectedRefs = state.references.filter(r => r.selected);
-      const pendingTasks = state.checklist.filter(c => !c.done).map(c => c.text);
+      const pendingTasks = ch.checklist.filter(c => !c.done).map(c => c.text);
 
       if (!draft && pendingTasks.length === 0 && !notes) {
-        showToast('Masukkan draf teks atau poin revisi terlebih dahulu.', 'warning');
+        showToast(`Masukkan draf ${meta.short} atau poin revisi terlebih dahulu.`, 'warning');
         return;
       }
 
       if (selectedRefs.length === 0) {
-        showToast('Tips: Belum ada sumber referensi yang dicentang. AI akan menulis tanpa menambah kutipan baru.', 'warning');
+        showToast('Tips: Belum ada sumber referensi dicentang. AI menulis tanpa menambah kutipan baru.', 'warning');
       }
 
+      const prevContext = getLockedPreviousChaptersText();
+
       try {
-        // STAGE A: AI 2 (Writer with Style Guard & Pedoman Enforcement)
-        setLoading(true, 'AI 2 Menulis Ulang Narasi...', 'Merangkai paragraf akademik sesuai Pedoman Skripsi & sumber terpilih...');
+        // STAGE A: AI 2 (Writer with Style Guard, Pedoman & Benang Merah)
+        setLoading(true, `AI 2 Menulis Ulang ${meta.short}...`, 'Merangkai paragraf akademik sesuai Pedoman Skripsi, Benang Merah bab sebelumnya & sumber terpilih...');
 
         const writerSystemPrompt = `Anda adalah Penulis Akademik Spesialis Skripsi Indonesia (AI 2).
-ATURAN WAJIB (STYLE GUARD & PAKEM):
-1. Patuhi 100% aturan format kutipan, tanda baca, dan gaya bahasa di PEDOMAN SKRIPSI pengguna.
-2. ANTI-KLISE AI: Dilarang keras memakai frasa robotik seperti "Dalam era digital saat ini", "Penting untuk dicatat bahwa", "Kesimpulannya,", "Secara keseluruhan,", atau kalimat pembuka yang klise. Tulis dengan alur argumentatif yang mengalir alami seperti tulisan mahasiswa tingkat akhir yang tajam.
-3. ANTI-HALUSINASI REFERENSI: Anda HANYA BOLEH mengutip dari daftar SUMBER TERVERIFIKASI yang diberikan. Jangan pernah mengarang penulis, tahun, atau DOI baru.
-4. Sisipkan penanda kutipan [FN-1], [FN-2], dst. tepat di akhir kalimat yang mengutip sumber terkait, lalu susun rincian Footnote dan Daftar Pustaka secara terpisah sesuai aturan Pedoman Skripsi.
+Mahasiswa sedang menulis/merevisi ${meta.title}.
+MODE KUTIPAN AKTIF: ${state.citationMode}
+
+ATURAN WAJIB (STYLE GUARD, BENANG MERAH & PAKEM):
+1. Patuhi 100% aturan format kutipan, tanda baca, dan gaya bahasa di PEDOMAN SKRIPSI pengguna serta MODE KUTIPAN AKTIF.
+2. KONSISTENSI ANTAR-BAB: Pastikan variabel, rumusan masalah, teori, dan metode pada ${meta.short} selaras dengan BENANG MERAH BAB SEBELUMNYA.
+3. ANTI-KLISE AI: Dilarang keras memakai frasa robotik seperti "Dalam era digital saat ini", "Penting untuk dicatat bahwa", "Kesimpulannya,", "Secara keseluruhan,". Tulis dengan alur argumentatif yang mengalir alami seperti tulisan mahasiswa tingkat akhir yang tajam.
+4. ANTI-HALUSINASI REFERENSI: Anda HANYA BOLEH mengutip dari daftar SUMBER TERVERIFIKASI yang diberikan. Jangan pernah mengarang penulis, tahun, halaman, atau DOI baru.
+5. Sisipkan penanda kutipan [FN-1], [FN-2] (atau bodynote sesuai mode kutipan) tepat pada kalimat yang mengutip sumber terkait, lalu susun rincian Footnote dan Daftar Pustaka secara terpisah.
 
 WAJIB keluarkan output HANYA dalam JSON valid:
 {
-  "narasi_utama": "Paragraf hasil revisi lengkap dengan penanda [FN-1], [FN-2]...",
+  "narasi_utama": "Paragraf hasil revisi ${meta.short} lengkap...",
   "daftar_footnote": [
     "[FN-1] Format catatan kaki lengkap sesuai pedoman...",
     "[FN-2] Format catatan kaki lengkap sesuai pedoman..."
@@ -1937,42 +2477,52 @@ WAJIB keluarkan output HANYA dalam JSON valid:
           ? selectedRefs.map((r, i) => `Sumber ${i + 1}: Penulis=${r.authors} | Tahun=${r.year} | Judul=${r.title} | Jurnal/Penerbit=${r.venue} | Info=${r.doiOrIsbn} | Intisari=${r.snippet}`).join('\n')
           : '(Tidak ada sumber tambahan yang dipilih; fokus perbaiki struktur bahasa dan alur argumen draf).';
 
-        const writerUserPrompt = `PEDOMAN SKRIPSI (PAKEM UTAMA):
+        const writerUserPrompt = `BAB AKTIF: ${meta.title}
+
+BENANG MERAH BAB SEBELUMNYA (WAJIB DISAMBUNGKAN):
+${prevContext}
+
+PEDOMAN SKRIPSI (PAKEM UTAMA):
 ${state.pedoman.content.slice(0, 14000)}
 
-POIN REVISI YANG HARUS DISELESAIKAN:
+POIN REVISI ${meta.short.toUpperCase()} YANG HARUS DISELESAIKAN:
 ${pendingTasks.length > 0 ? pendingTasks.map((t, i) => `${i + 1}. ${t}`).join('\n') : (notes || 'Perbaiki alur akademik dan ketajaman argumen.')}
 
 SUMBER REFERENSI TERVERIFIKASI (HANYA KUTIP DARI SINI):
 ${refsText}
 
-DRAF SKRIPSI ASLI:
-${draft || '(Susun draf awal berdasarkan poin revisi dan sumber di atas)'}`;
+DRAF ${meta.short.toUpperCase()} ASLI:
+${draft || `(Susun draf awal ${meta.title} berdasarkan poin revisi, benang merah bab sebelumnya, dan sumber di atas)`}`;
 
         const rawWriter = await callWriterAI(writerSystemPrompt, writerUserPrompt);
         const writerData = safeParseJSON(rawWriter);
 
         // STAGE B: AI 3 (Auditor Pakem, Benang Merah & Simulasi Penguji)
-        setLoading(true, 'AI 3 Mengaudit & Simulasi Penguji...', 'Mengecek kepatuhan pedoman, benang merah argumen, dan menyusun pertanyaan sidang...');
+        setLoading(true, `AI 3 Mengaudit ${meta.short} & Simulasi Penguji...`, 'Mengecek kepatuhan pedoman, benang merah antar-bab, dan menyusun pertanyaan sidang...');
 
         const auditorSystemPrompt = `Anda adalah Dosen Pembimbing & Penguji Sidang Skripsi (AI 3: Auditor Kualitas).
-Tugas Anda mengevaluasi hasil tulisan AI 2 terhadap Pedoman Skripsi dan Draf Asli.
+Tugas Anda mengevaluasi hasil tulisan AI 2 pada ${meta.title} terhadap Pedoman Skripsi dan Benang Merah Bab Sebelumnya.
 WAJIB keluarkan output HANYA dalam JSON valid:
 {
-  "skor_kepatuhan": "Contoh: 92/100 — Sangat Sesuai Pakem",
+  "skor_kepatuhan": "Contoh: 94/100 — Sangat Sesuai Pakem",
   "audit_pedoman": [
     "Catatan pengecekan format sitasi & bahasa 1",
     "Catatan pengecekan kelengkapan poin revisi 2"
   ],
-  "cek_benang_merah": "Analisis singkat apakah alur logika paragraf revisi ini sudah nyambung dan konsisten dengan keseluruhan bab.",
+  "cek_benang_merah": "Analisis apakah isi ${meta.short} sudah konsisten dan nyambung dengan bab sebelumnya tanpa kontradiksi.",
   "pertanyaan_penguji": [
-    "Pertanyaan kritis 1 yang mungkin ditanyakan dosen penguji saat sidang terkait paragraf ini",
+    "Pertanyaan kritis 1 yang mungkin ditanyakan dosen penguji saat sidang terkait ${meta.short}",
     "Pertanyaan kritis 2 terkait metodologi/teori yang dikutip",
     "Pertanyaan kritis 3 untuk menguji kedalaman pemahaman mahasiswa"
   ]
 }`;
 
-        const auditorUserPrompt = `PEDOMAN SKRIPSI:
+        const auditorUserPrompt = `BAB AKTIF: ${meta.title}
+
+BENANG MERAH BAB SEBELUMNYA:
+${prevContext}
+
+PEDOMAN SKRIPSI:
 ${state.pedoman.content.slice(0, 8000)}
 
 POIN REVISI DOSEN:
@@ -1987,19 +2537,18 @@ ${(writerData.daftar_footnote || []).join('\n')}`;
         const rawAuditor = await callAuditorAI(auditorSystemPrompt, auditorUserPrompt);
         const auditorData = safeParseJSON(rawAuditor);
 
-        // Save to state & render
-        state.lastOutput = {
+        ch.lastOutput = {
           oldDraft: draft,
           narrative: writerData.narasi_utama || '',
           footnotes: Array.isArray(writerData.daftar_footnote) ? writerData.daftar_footnote : [],
           bibliography: Array.isArray(writerData.daftar_pustaka) ? writerData.daftar_pustaka : [],
           audit: auditorData
         };
-        saveState();
-        renderStep3Outputs(state.lastOutput);
+        await saveStateToDB();
+        renderStep3Outputs(ch.lastOutput);
 
         document.getElementById('step3-output-section').scrollIntoView({ behavior: 'smooth' });
-        showToast('Narasi selesai ditulis & diaudit oleh 3 tahap AI!', 'success');
+        showToast(`Narasi ${meta.short} selesai ditulis & diaudit oleh 3 tahap AI!`, 'success');
       } catch (err) {
         showToast(`Gagal memproses penulisan/audit: ${err.message}`, 'error');
       } finally {
@@ -2008,18 +2557,27 @@ ${(writerData.daftar_footnote || []).join('\n')}`;
     }
 
     function renderStep3Outputs(out) {
-      // Box 1: Narrative & Diff
-      document.getElementById('output-narrative-view').textContent = out.narrative || '';
-      document.getElementById('diff-old-text').textContent = out.oldDraft || '(Tidak ada draf sebelumnya)';
-      document.getElementById('diff-new-text').textContent = out.narrative || '';
+      const narrativeEl = document.getElementById('output-narrative-view');
+      if (!out || !out.narrative) {
+        narrativeEl.innerHTML = `<span class="font-sans text-xs text-slate-400 italic">Hasil penulisan ulang narasi bab aktif akan muncul di sini setelah kamu menekan tombol "2. Tulis Narasi & Audit Multi-AI".</span>`;
+        document.getElementById('diff-old-text').textContent = '';
+        document.getElementById('diff-new-text').textContent = '';
+        document.getElementById('output-footnotes-list').innerHTML = `<p class="text-slate-400 italic">Daftar catatan kaki berurutan ([FN-1], [FN-2]...) akan muncul di sini.</p>`;
+        document.getElementById('output-bibliography-list').innerHTML = `<p class="font-sans text-slate-400 italic">Format daftar pustaka alfabetis akan otomatis disusun di sini.</p>`;
+        document.getElementById('output-audit-container').innerHTML = `<p class="text-slate-400 italic">AI 3 akan memeriksa kepatuhan tulisan terhadap Pedoman Skripsi, mengecek konsistensi Benang Merah antar-bab, dan menyiapkan 3 pertanyaan kritis ala dosen penguji sidang.</p>`;
+        return;
+      }
 
-      // Box 2: Footnotes & Bibliography
+      narrativeEl.textContent = out.narrative;
+      document.getElementById('diff-old-text').textContent = out.oldDraft || '(Tidak ada draf sebelumnya)';
+      document.getElementById('diff-new-text').textContent = out.narrative;
+
       const fnContainer = document.getElementById('output-footnotes-list');
       if (out.footnotes && out.footnotes.length > 0) {
         fnContainer.innerHTML = out.footnotes.map((fn, idx) => `
           <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 flex items-start justify-between gap-2">
             <span class="font-serif text-xs text-slate-800 leading-relaxed">${escapeHTML(fn)}</span>
-            <button onclick="copyPlainText(${idx})" class="shrink-0 px-2 py-1 rounded-lg bg-white hover:bg-indigo-50 text-indigo-700 border border-slate-200 text-[11px] font-semibold">
+            <button onclick="copyPlainText(${idx})" class="shrink-0 px-2 py-1 rounded-lg bg-white hover:bg-indigo-50 text-indigo-700 border border-slate-200 text-[11px] font-bold">
               Copy
             </button>
           </div>
@@ -2035,7 +2593,6 @@ ${(writerData.daftar_footnote || []).join('\n')}`;
         bibContainer.innerHTML = `<p class="font-sans text-slate-400 italic">Belum ada entri daftar pustaka.</p>`;
       }
 
-      // Box 3: Audit & Examiner Questions
       const auditContainer = document.getElementById('output-audit-container');
       if (out.audit) {
         const a = out.audit;
@@ -2079,11 +2636,10 @@ ${(writerData.daftar_footnote || []).join('\n')}`;
     }
 
     // =========================================================================
-    // 10. OUTPUT ACTIONS (DIFF, COPY, APPLY VERSION, EXPORT WORD)
+    // 11. OUTPUT ACTIONS (DIFF, COPY, APPLY VERSION, EXPORT WORD)
     // =========================================================================
     function toggleDiffView() {
-      const diffEl = document.getElementById('output-diff-view');
-      diffEl.classList.toggle('hidden');
+      document.getElementById('output-diff-view').classList.toggle('hidden');
     }
 
     function copyTextToClipboard(text, label) {
@@ -2101,46 +2657,49 @@ ${(writerData.daftar_footnote || []).join('\n')}`;
     }
 
     function copyNarrativeText() {
-      copyTextToClipboard(state.lastOutput.narrative, 'Narasi utama');
+      copyTextToClipboard(getActiveChapter().lastOutput.narrative, 'Narasi utama');
     }
 
     function copyPlainText(fnIndex) {
-      const fn = state.lastOutput.footnotes?.[fnIndex] || '';
+      const fn = getActiveChapter().lastOutput.footnotes?.[fnIndex] || '';
       copyTextToClipboard(fn, `Footnote #${fnIndex + 1}`);
     }
 
     function copyAllCitations() {
-      const fnPart = (state.lastOutput.footnotes || []).join('\n');
-      const bibPart = (state.lastOutput.bibliography || []).join('\n');
-      const combined = `CATATAN KAKI:\n${fnPart}\n\nDAFTAR PUSTAKA:\n${bibPart}`;
-      copyTextToClipboard(combined, 'Seluruh Footnote & Daftar Pustaka');
+      const out = getActiveChapter().lastOutput;
+      const fnPart = (out.footnotes || []).join('\n');
+      const bibPart = (out.bibliography || []).join('\n');
+      copyTextToClipboard(`CATATAN KAKI:\n${fnPart}\n\nDAFTAR PUSTAKA:\n${bibPart}`, 'Seluruh Footnote & Daftar Pustaka');
     }
 
     function applyRevisedDraftAsNewVersion() {
-      if (!state.lastOutput.narrative) {
+      const ch = getActiveChapter();
+      if (!ch.lastOutput.narrative) {
         showToast('Belum ada hasil narasi baru.', 'warning');
         return;
       }
-      document.getElementById('draft-textarea').value = state.lastOutput.narrative;
-      state.currentDraft = state.lastOutput.narrative;
+      document.getElementById('draft-textarea').value = ch.lastOutput.narrative;
+      ch.draft = ch.lastOutput.narrative;
       updateWordCount();
       saveCurrentDraftVersion('Revisi Multi-AI');
     }
 
     function exportWordDoc() {
-      if (!state.lastOutput.narrative) {
+      const ch = getActiveChapter();
+      const meta = CHAPTER_META.find(c => c.id === state.activeChapter);
+      if (!ch.lastOutput.narrative) {
         showToast('Belum ada hasil revisi untuk diunduh ke Word.', 'warning');
         return;
       }
-      const narrativeHtml = escapeHTML(state.lastOutput.narrative).replace(/\n/g, '<br><br>');
-      const footnotesHtml = (state.lastOutput.footnotes || []).map(f => `<p style="font-size:10pt; margin:2pt 0;">${escapeHTML(f)}</p>`).join('');
-      const bibHtml = (state.lastOutput.bibliography || []).map(b => `<p style="font-size:12pt; margin-left:36pt; text-indent:-36pt;">${escapeHTML(b)}</p>`).join('');
+      const narrativeHtml = escapeHTML(ch.lastOutput.narrative).replace(/\n/g, '<br><br>');
+      const footnotesHtml = (ch.lastOutput.footnotes || []).map(f => `<p style="font-size:10pt; margin:2pt 0;">${escapeHTML(f)}</p>`).join('');
+      const bibHtml = (ch.lastOutput.bibliography || []).map(b => `<p style="font-size:12pt; margin-left:36pt; text-indent:-36pt;">${escapeHTML(b)}</p>`).join('');
 
       const htmlDoc = `
         <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
-        <head><meta charset='utf-8'><title>Hasil Revisi Skripsi</title></head>
+        <head><meta charset='utf-8'><title>Hasil Revisi ${meta.title}</title></head>
         <body style="font-family: 'Times New Roman', serif; font-size: 12pt; line-height: 1.5;">
-          <h3 style="font-size: 14pt;">Naskah Hasil Revisi</h3>
+          <h3 style="font-size: 14pt;">Hasil Revisi — ${meta.title}</h3>
           <div style="text-align: justify;">${narrativeHtml}</div>
           <hr style="margin-top: 24pt;" />
           <h4 style="font-size: 11pt;">Catatan Kaki (Footnote)</h4>
@@ -2154,21 +2713,22 @@ ${(writerData.daftar_footnote || []).join('\n')}`;
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `Revisi_Skripsi_${new Date().toISOString().slice(0, 10)}.doc`;
+      a.download = `Revisi_${meta.short.replace(/\s+/g, '')}_${new Date().toISOString().slice(0, 10)}.doc`;
       a.click();
       URL.revokeObjectURL(url);
-      showToast('File Microsoft Word (.doc) berhasil diunduh!', 'success');
+      showToast(`File Word ${meta.short} berhasil diunduh!`, 'success');
     }
 
-    // Sample Data for Instant Demo Testing
     function loadSampleData() {
+      const ch = getActiveChapter();
       const sampleDraft = `Perkembangan teknologi informasi saat ini membawa perubahan besar pada cara mahasiswa mencari referensi akademik. Banyak mahasiswa lebih memilih menggunakan mesin pencari instan dibandingkan mengakses portal jurnal terakreditasi. Fenomena ini menimbulkan kekhawatiran terhadap kualitas literasi digital dan validitas sumber yang digunakan dalam penyusunan tugas akhir.`;
       const sampleNotes = `Perkuat argumen dengan data empiris dari jurnal 5 tahun terakhir mengenai perilaku pencarian informasi akademik mahasiswa, dan perbaiki kalimat pembuka agar tidak terlalu umum.`;
 
       document.getElementById('draft-textarea').value = sampleDraft;
       document.getElementById('revision-notes-textarea').value = sampleNotes;
-      state.currentDraft = sampleDraft;
-      saveState();
+      ch.draft = sampleDraft;
+      ch.revisionNotes = sampleNotes;
+      saveStateToDB();
       updateWordCount();
       showToast('Contoh draf & catatan dosen dimuat! Klik "1. Bedah Revisi & Cari Referensi".', 'info');
     }
@@ -2176,15 +2736,26 @@ ${(writerData.daftar_footnote || []).join('\n')}`;
     // =========================================================================
     // INITIALIZATION
     // =========================================================================
-    window.addEventListener('DOMContentLoaded', () => {
-      loadState();
+    window.addEventListener('DOMContentLoaded', async () => {
+      await loadStateFromDB();
       renderAllUI();
+      setupMultiPhotoEvents();
+
+      // Auto-open API settings modal ONLY if no Gemini key is saved yet
+      if (!state.apiKeys.geminiKey || !state.apiKeys.geminiKey.trim()) {
+        openSettingsModal();
+      }
 
       const draftEl = document.getElementById('draft-textarea');
+      const notesEl = document.getElementById('revision-notes-textarea');
+      const bmEl = document.getElementById('benang-merah-textarea');
+
       draftEl.addEventListener('input', () => {
         updateWordCount();
-        saveState();
+        saveStateToDB();
       });
+      notesEl.addEventListener('input', () => saveStateToDB());
+      bmEl.addEventListener('input', () => saveStateToDB());
     });
   </script>
 </body>
