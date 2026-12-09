@@ -1792,4 +1792,157 @@ BALAS HANYA JSON VALID:
     // =========================================================================
     // INITIALIZATION & DRAG/PASTE PHOTO SUPPORT FOR INTAKE
     // =========================================================================
-// ... existing code ... -->
+    // INITIALIZATION & DRAG/PASTE SUPPORT FOR INTAKE & WORKSPACE
+    // =========================================================================
+    function bindDropZone(elementId, onFilesDropped) {
+      const el = document.getElementById(elementId);
+      if (!el) return;
+
+      el.addEventListener('dragover', e => {
+        e.preventDefault();
+        e.stopPropagation();
+        el.classList.add('border-indigo-500', 'bg-indigo-50/70');
+      });
+
+      el.addEventListener('dragleave', e => {
+        e.preventDefault();
+        e.stopPropagation();
+        el.classList.remove('border-indigo-500', 'bg-indigo-50/70');
+      });
+
+      el.addEventListener('drop', async e => {
+        e.preventDefault();
+        e.stopPropagation();
+        el.classList.remove('border-indigo-500', 'bg-indigo-50/70');
+        const files = Array.from(e.dataTransfer?.files || []);
+        if (files.length) await onFilesDropped(files);
+      });
+    }
+
+    function setupDragAndDropAndPaste() {
+      // 1. Global Window Drag & Drop (Smart File Routing)
+      const overlay = document.getElementById('global-drop-overlay');
+      let dragDepth = 0;
+
+      window.addEventListener('dragenter', e => {
+        if (!e.dataTransfer?.types?.includes('Files')) return;
+        e.preventDefault();
+        dragDepth++;
+        overlay.classList.remove('hidden');
+      });
+
+      window.addEventListener('dragover', e => {
+        if (!e.dataTransfer?.types?.includes('Files')) return;
+        e.preventDefault();
+      });
+
+      window.addEventListener('dragleave', e => {
+        if (!e.dataTransfer?.types?.includes('Files')) return;
+        dragDepth = Math.max(0, dragDepth - 1);
+        if (dragDepth === 0) overlay.classList.add('hidden');
+      });
+
+      window.addEventListener('drop', async e => {
+        if (!e.dataTransfer?.types?.includes('Files')) return;
+        e.preventDefault();
+        dragDepth = 0;
+        overlay.classList.add('hidden');
+
+        // Ignore if already dropped inside a dedicated dropzone
+        if (e.target.closest('#intake-draft-dropzone, #intake-audio-dropzone, #intake-photo-dropzone, #setup-pedoman-dropzone, #single-chapter-draft-dropzone')) {
+          return;
+        }
+
+        const files = Array.from(e.dataTransfer?.files || []);
+        if (!files.length) return;
+
+        // Check for backup JSON first
+        const jsonFile = files.find(f => f.name.toLowerCase().endsWith('.json'));
+        if (jsonFile) {
+          loadBackupFromFile(jsonFile);
+          return;
+        }
+
+        const docFile = files.find(f => /\.(docx|pdf|txt)$/i.test(f.name));
+        const audioFile = files.find(f => f.type.startsWith('audio/') || /\.(ogg|mp3|m4a|wav|webm)$/i.test(f.name));
+        const imageFiles = files.filter(f => f.type.startsWith('image/') || /\.(jpg|jpeg|png|webp|gif)$/i.test(f.name));
+
+        if (docFile || audioFile || imageFiles.length) {
+          openIntakeModal();
+          if (docFile) await loadIntakeFullDraftFromFile(docFile);
+          if (audioFile) loadIntakeAudioFromFile(audioFile);
+          if (imageFiles.length) addIntakeImageFiles(imageFiles);
+        } else {
+          showToast('Format file tidak dikenali. Gunakan .docx, .pdf, audio VN, gambar, atau .json.', 'warning');
+        }
+      });
+
+      // 2. Specific Dropzones
+      bindDropZone('intake-draft-dropzone', async files => {
+        const doc = files.find(f => /\.(docx|pdf|txt)$/i.test(f.name));
+        if (doc) await loadIntakeFullDraftFromFile(doc);
+        else showToast('Seret file .docx, .pdf, atau .txt ke kotak Draf.', 'warning');
+      });
+
+      bindDropZone('intake-audio-dropzone', async files => {
+        const aud = files.find(f => f.type.startsWith('audio/') || /\.(ogg|mp3|m4a|wav|webm)$/i.test(f.name));
+        if (aud) loadIntakeAudioFromFile(aud);
+        else showToast('Seret file rekaman suara (.ogg/.mp3/.m4a/.wav) ke kotak VN.', 'warning');
+      });
+
+      bindDropZone('intake-photo-dropzone', async files => {
+        addIntakeImageFiles(files);
+      });
+
+      bindDropZone('setup-pedoman-dropzone', async files => {
+        const doc = files.find(f => /\.(docx|pdf|txt)$/i.test(f.name));
+        if (doc) await loadPedomanFromFile(doc);
+        else showToast('Seret file Pedoman (.pdf, .docx, atau .txt).', 'warning');
+      });
+
+      bindDropZone('single-chapter-draft-dropzone', async files => {
+        const doc = files.find(f => /\.(docx|pdf|txt)$/i.test(f.name));
+        if (doc) await loadSingleChapterDraftFromFile(doc);
+        else showToast('Seret file draf bab (.docx, .pdf, atau .txt).', 'warning');
+      });
+
+      // 3. Clipboard Paste (Ctrl+V) for Screenshots
+      window.addEventListener('paste', e => {
+        const items = Array.from(e.clipboardData?.items || []);
+        const imageFiles = items
+          .filter(item => item.type.startsWith('image/'))
+          .map(item => item.getAsFile())
+          .filter(Boolean);
+
+        if (imageFiles.length > 0) {
+          openIntakeModal();
+          addIntakeImageFiles(imageFiles);
+        }
+      });
+
+      // 4. Auto-save Draft Textarea on Typing
+      const draftTa = document.getElementById('active-draft-textarea');
+      let saveTimer = null;
+      draftTa.addEventListener('input', () => {
+        updateDraftWordCount();
+        clearTimeout(saveTimer);
+        saveTimer = setTimeout(() => saveStateToDB(), 600);
+      });
+
+      // 5. Close Backup Dropdown when clicking outside
+      document.addEventListener('click', e => {
+        const dropdown = document.getElementById('backup-dropdown');
+        if (dropdown && !dropdown.classList.contains('hidden') && !e.target.closest('#backup-dropdown') && !e.target.closest('button[onclick="toggleBackupMenu()"]')) {
+          dropdown.classList.add('hidden');
+        }
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', async () => {
+      await loadStateFromDB();
+      setupDragAndDropAndPaste();
+      renderWorkspace();
+    });
+  </script>
+</body>
+</html>
